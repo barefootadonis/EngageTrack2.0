@@ -394,6 +394,10 @@
         text-decoration: none;
     }
 
+body {
+    background-color: #d6d2c4;
+}
+
 @media (max-width: 576px) {
     .group-card {
         --group-inset: 16px;
