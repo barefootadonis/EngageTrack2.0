@@ -1,5 +1,6 @@
 ﻿using EngageTrack.Models;
 using Microsoft.EntityFrameworkCore;
+using EngageTrack.Slices.Models;
 
 namespace EngageTrack.Data
 {
@@ -19,6 +20,12 @@ namespace EngageTrack.Data
                     membership.GroupId,
                     membership.StudentId
                 });
+
+            builder.Entity<GitHubActivity>()
+                .HasOne(activity => activity.Author)
+                .WithMany()
+                .HasForeignKey(activity => activity.UserId);
+
             builder.Entity<User>().HasData(
                 new User
                 {
@@ -60,6 +67,41 @@ namespace EngageTrack.Data
                     UserId = 1006,
                     UserName = "Oliver James",
                     UserEmail = "oliver.james.student@mail.shu.ac.uk",
+                    UserRole = "Student"
+                },
+                new User
+                {
+                    UserId = 1005,
+                    UserName = "Zara Adeyemi",
+                    UserEmail = "zara.adeyemi@gmail.com",
+                    UserRole = "Student"
+                },
+                new User
+                {
+                    UserId = 1006,
+                    UserName = "Noah Clarke",
+                    UserEmail = "noah.clarke@gmail.com",
+                    UserRole = "Student"
+                },
+                new User
+                {
+                    UserId = 1007,
+                    UserName = "Priya Shah",
+                    UserEmail = "priya.shah@gmail.com",
+                    UserRole = "Student"
+                },
+                new User
+                {
+                    UserId = 1008,
+                    UserName = "Ellis Thompson",
+                    UserEmail = "ellis.thompson@gmail.com",
+                    UserRole = "Student"
+                },
+                new User
+                {
+                    UserId = 1009,
+                    UserName = "Mina Hassan",
+                    UserEmail = "mina.hassan@gmail.com",
                     UserRole = "Student"
                 },
                 new User
@@ -129,5 +171,6 @@ namespace EngageTrack.Data
         public DbSet<GroupMembership> GroupMemberships { get; set; }
         public DbSet<GroupChangeRequest> GroupChangeRequests { get; set; }
         public DbSet<Timeline> Timelines { get; set; }
+        public DbSet<GitHubActivity> GitHubActivities { get; set; }
     }
 }

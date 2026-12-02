@@ -275,6 +275,41 @@ namespace EngageTrack.Migrations
                         },
                         new
                         {
+                            UserId = 1005,
+                            UserEmail = "zara.adeyemi@gmail.com",
+                            UserName = "Zara Adeyemi",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1006,
+                            UserEmail = "noah.clarke@gmail.com",
+                            UserName = "Noah Clarke",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1007,
+                            UserEmail = "priya.shah@gmail.com",
+                            UserName = "Priya Shah",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1008,
+                            UserEmail = "ellis.thompson@gmail.com",
+                            UserName = "Ellis Thompson",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1009,
+                            UserEmail = "mina.hassan@gmail.com",
+                            UserName = "Mina Hassan",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
                             UserId = 2001,
                             UserEmail = "hannah.reed@gmail.com",
                             UserName = "Hannah Reed",
@@ -294,6 +329,39 @@ namespace EngageTrack.Migrations
                             UserName = "Maya Chen",
                             UserRole = "ModuleLeader"
                         });
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>
+                {
+                    b.Property<int>("GitHubActivityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("GitHubActivityId"));
+
+                    b.Property<string>("ActivityType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("GitHubActivityId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("GitHubActivities");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
@@ -352,6 +420,17 @@ namespace EngageTrack.Migrations
                         .IsRequired();
 
                     b.Navigation("Group");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
                 });
 #pragma warning restore 612, 618
         }
