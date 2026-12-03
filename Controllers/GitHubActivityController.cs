@@ -117,14 +117,6 @@ namespace EngageTrack.Slices.Controllers
 
             return View(syncStatuses);
         }
-
-        public async Task<IActionResult> SyncStatus()
-        {
-            var syncStatus = await _context.GitHubSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == 1001);
-
-            return View(syncStatus);
-        }
     }
 }
 
