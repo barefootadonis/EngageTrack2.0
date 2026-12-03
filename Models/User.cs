@@ -10,7 +10,11 @@ namespace EngageTrack.Models
         [Required]
         public string UserName { get; set; } = string.Empty;
 
-        [Required, EmailAddress]
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+        [RegularExpression(
+            @"^[a-zA-Z0-9._%+-]+@([sS][tT][uU][dD][eE][nN][tT]\.|[eE][xX][cC][hH][aA][nN][gG][eE]\.)?[sS][hH][uU]\.[aA][cC]\.[uU][kK]$",
+            ErrorMessage = "Please enter a valid Sheffield Hallam university email address.")]
         public string UserEmail { get; set; } = string.Empty;
 
         [Required]
