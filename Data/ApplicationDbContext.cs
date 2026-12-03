@@ -4,7 +4,7 @@ using EngageTrack.Slices.Models;
 
 namespace EngageTrack.Data
 {
-    public class ApplicationDbContext: DbContext
+    public class ApplicationDbContext : DbContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
@@ -13,7 +13,38 @@ namespace EngageTrack.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<UserAuthentication>()
+    .HasOne(a => a.User)
+    .WithOne()
+    .HasForeignKey<UserAuthentication>(a => a.UserId)
+    .OnDelete(DeleteBehavior.Cascade);
 
+            builder.Entity<SupportRequest>()
+                .HasKey(s => s.RequestId);
+
+            builder.Entity<SupportRequest>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<SupportRequest>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(s => s.SupervisorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Notification>()
+                .HasOne<SupportRequest>()
+                .WithMany()
+                .HasForeignKey(n => n.RequestId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Notification>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(n => n.RecipientId)
+                .OnDelete(DeleteBehavior.Restrict);
             builder.Entity<GroupMembership>()
                 .HasKey(membership => new
                 {
@@ -120,5 +151,10 @@ namespace EngageTrack.Data
         public DbSet<GroupChangeRequest> GroupChangeRequests { get; set; }
         public DbSet<Timeline> Timelines { get; set; }
         public DbSet<GitHubActivity> GitHubActivities { get; set; }
+        public DbSet<UserAuthentication> UserAuthentications { get; set; }
+
+        public DbSet<SupportRequest> SupportRequests { get; set; }
+
+        public DbSet<Notification> Notifications { get; set; }
     }
 }

@@ -112,6 +112,81 @@ namespace EngageTrack.Migrations
                     b.ToTable("GroupMemberships");
                 });
 
+            modelBuilder.Entity("EngageTrack.Models.Notification", b =>
+                {
+                    b.Property<int>("NotificationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("NotificationId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("RecipientId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RequestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("NotificationId");
+
+                    b.HasIndex("RecipientId");
+
+                    b.HasIndex("RequestId");
+
+                    b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.SupportRequest", b =>
+                {
+                    b.Property<int>("RequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("RequestId"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupervisorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("RequestId");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("SupervisorId");
+
+                    b.ToTable("SupportRequests");
+                });
+
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
                 {
                     b.Property<int>("TimelineId")
@@ -248,6 +323,20 @@ namespace EngageTrack.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EngageTrack.Models.UserAuthentication", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserAuthentications");
+                });
+
             modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>
                 {
                     b.Property<int>("GitHubActivityId")
@@ -328,6 +417,35 @@ namespace EngageTrack.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("EngageTrack.Models.Notification", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EngageTrack.Models.SupportRequest", null)
+                        .WithMany()
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.SupportRequest", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EngageTrack.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("SupervisorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
                 {
                     b.HasOne("EngageTrack.Models.Group", "Group")
@@ -337,6 +455,17 @@ namespace EngageTrack.Migrations
                         .IsRequired();
 
                     b.Navigation("Group");
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.UserAuthentication", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", "User")
+                        .WithOne()
+                        .HasForeignKey("EngageTrack.Models.UserAuthentication", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>

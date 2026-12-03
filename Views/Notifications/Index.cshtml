@@ -1,0 +1,47 @@
+﻿@model List<EngageTrack.Models.Notification>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<h1>Notifications</h1>
+
+@if (Model.Count == 0)
+{
+    <p>You have no notifications.</p>
+}
+else
+{
+    @foreach (var notification in Model)
+    {
+        <div>
+            <h2>@notification.Type</h2>
+
+            <p>@notification.Message</p>
+
+            <p>@notification.CreatedAt.ToString("dd/MM/yyyy HH:mm") UTC</p>
+
+            @if (notification.IsRead)
+            {
+                <p>Status: Read</p>
+            }
+            else
+            {
+                <p>Status: Unread</p>
+
+                <form method="post"
+                      asp-controller="Notifications"
+                      asp-action="MarkAsRead">
+
+                    <input type="hidden" name="id"
+                           value="@notification.NotificationId" />
+
+                    <button type="submit">Mark as Read</button>
+                </form>
+            }
+        </div>
+
+        <hr />
+    }
+}
