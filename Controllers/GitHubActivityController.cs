@@ -32,9 +32,9 @@ namespace EngageTrack.Slices.Controllers
                 Activities = activities,
                 SyncStatus = syncStatus,
                 CommitCount = activities.Count(a =>
-                    a.ActivityType.Equals("Commit", StringComparison.OrdinalIgnoreCase)),
+                    a.ActivityType.ToLower() == "commit"),
                 PullRequestCount = activities.Count(a =>
-                    a.ActivityType.Equals("Pull Request", StringComparison.OrdinalIgnoreCase))
+                    a.ActivityType.ToLower() == "pull request")
             };
 
             return View(viewModel);

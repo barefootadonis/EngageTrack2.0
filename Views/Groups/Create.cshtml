@@ -1,70 +1,46 @@
-﻿@model EngageTrack.Models.CreateGroupInput
-
-@{
+﻿@{
     ViewData["Title"] = "Create Group";
     ViewData["FullWidth"] = true;
-
-    var students = (IEnumerable<EngageTrack.Models.User>)ViewBag.Students;
-    var supervisors = (IEnumerable<EngageTrack.Models.User>)ViewBag.Supervisors;
 }
 
 <section class="group-card">
     <h1>Group Creation Form</h1>
 
-    <form id="createGroupForm" class="group-form"
-          asp-controller="Groups" asp-action="Create" method="post" data-current-student-id="@ViewBag.CurrentStudentId">
-
-        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-
+    <form class="group-form">
         <div class="group-field">
             <label for="groupName">Group Name</label>
-            <input asp-for="GroupName" id="groupName"
-                   class="group-short" required />
-        </div>
-
-        <div class="group-field">
-            <label for="projectName">Project Name</label>
-            <input asp-for="ProjectName" id="projectName"
-                   class="group-project-width" required />
+            <input id="groupName" name="GroupName"
+                   class="group-short" type="text" required />
         </div>
 
         <div class="group-field">
             <label for="projectSummary">Project Summary</label>
-            <textarea asp-for="ProjectSummary" id="projectSummary"
-                      class="group-project-width" rows="4" required></textarea>
+            <textarea id="projectSummary" name="ProjectSummary" rows="4"></textarea>
         </div>
 
         <div class="group-field">
-            <label for="memberSearch">Group Members</label>
+            <label for="member">Group Members</label>
+            <select id="member" class="group-short">
+                <option value="">Select a member</option>
+                <option value="1">Alex Morgan</option>
+                <option value="2">Sam Patel</option>
+            </select>
 
-            <div class="person-search">
-                <input id="memberSearch" type="search" autocomplete="off"
-                       placeholder="Find a student by name or email"
-                       aria-describedby="memberCount" />
-                <ul id="memberResults" class="person-results"
-                    aria-label="Matching students" hidden></ul>
-            </div>
-
-            <small id="memberCount" role="status">0 of 5 members added</small>
-            <div id="selectedMembers"></div>
+            <label for="projectRole">Project Role</label>
+            <input id="projectRole" class="group-short" type="text"
+                   placeholder="e.g. Developer" />
         </div>
 
         <div class="group-field">
-            <label for="supervisorSearch">Project Supervisor</label>
-
-            <div class="person-search">
-                <input id="supervisorSearch" type="search" autocomplete="off"
-                       placeholder="Find a supervisor by name" />
-                <ul id="supervisorResults" class="person-results"
-                    aria-label="Matching supervisors" hidden></ul>
-            </div>
-
-            <input asp-for="SupervisorId" type="hidden" id="supervisorId" />
-            <div id="selectedSupervisor" role="status"></div>
+            <label for="supervisor">Project Supervisor</label>
+            <select id="supervisor" name="SupervisorId" class="group-short">
+                <option value="">Select a supervisor</option>
+                <option value="1">Dr Taylor</option>
+            </select>
         </div>
 
         <div class="group-actions">
-            <button type="submit">Create Group</button>
+            <button type="button">Create Group</button>
         </div>
     </form>
 </section>
