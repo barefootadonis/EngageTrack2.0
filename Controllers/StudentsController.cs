@@ -1,4 +1,4 @@
-﻿using EngageTrack.Data;
+using EngageTrack.Data;
 using EngageTrack.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
