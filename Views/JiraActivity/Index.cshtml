@@ -1,0 +1,84 @@
+﻿@model EngageTrack.Slices.Models.JiraActivityViewModel
+
+@{
+    ViewData["Title"] = "Jira Activity";
+}
+
+<div class="jira-activity">
+    <div class="jira-header">
+        <h2>Jira Activity</h2>
+        <p>Keep track of your assigned and completed tasks.</p>
+    </div>
+
+    <div class="jira-connection">
+        <h4>Jira Account</h4>
+
+        @if (Model.SyncStatus != null && Model.SyncStatus.IsConnected)
+        {
+            <p>Connection Status: Connected</p>
+
+            <form asp-action="Synchronise" method="post">
+                <button type="submit">Synchronise</button>
+            </form>
+
+            <form asp-action="Disconnect" method="post">
+                <button type="submit">Disconnect</button>
+            </form>
+        }
+        else
+        {
+            <p>Connection Status: Disconnected</p>
+
+            <form asp-action="Connect" method="post">
+                <button type="submit">Connect Jira Account</button>
+            </form>
+        }
+
+        @if (Model.SyncStatus != null && !string.IsNullOrEmpty(Model.SyncStatus.ErrorMessage))
+        {
+            <p>@Model.SyncStatus.ErrorMessage</p>
+        }
+    </div>
+
+    <a asp-action="SyncStatus">View Sync Status</a>
+
+    <div class="jira-stats">
+        <div class="jira-stat-card">
+            <h5>Assigned Tasks</h5>
+            <h2>@Model.AssignedTaskCount</h2>
+        </div>
+
+        <div class="jira-stat-card">
+            <h5>Completed Tasks</h5>
+            <h2>@Model.CompletedTaskCount</h2>
+        </div>
+    </div>
+
+    <div class="jira-recent">
+        <h4>Recent Task Activity</h4>
+
+        @if (Model.Activities.Any())
+        {
+            @foreach (var activity in Model.Activities)
+            {
+                <div class="jira-activity-card">
+                    <div>
+                        <h5>@activity.TaskKey - @activity.Title</h5>
+                        <p>Activity: @activity.ActivityType</p>
+                        <p>Date: @activity.OccurredAt.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(activity.Url))
+                    {
+                        <a href="@activity.Url" target="_blank">View Task</a>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <p>No Jira activity has been recorded yet.</p>
+        }
+    </div>
+</div>
+

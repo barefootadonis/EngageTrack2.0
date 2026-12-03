@@ -30,13 +30,27 @@ namespace EngageTrack.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("GroupId"));
 
+                    b.Property<int>("CurrentMembers")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("GroupChangeRequest")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<bool>("GroupIsActive")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<string>("GroupName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ModuleName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ModuleName")
                         .IsRequired()
                         .HasColumnType("longtext");
 
@@ -55,6 +69,36 @@ namespace EngageTrack.Migrations
                     b.HasIndex("SupervisorId");
 
                     b.ToTable("Groups");
+
+                    b.HasData(
+                        new
+                        {
+                            GroupId = 4001,
+                            CurrentMembers = 3,
+                            DateCreated = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Green Energy Team",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Campus Solar Tracker",
+                            ProjectSummary = "Designing a dashboard to monitor campus solar energy production.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4002,
+                            CurrentMembers = 3,
+                            DateCreated = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = true,
+                            GroupIsActive = true,
+                            GroupName = "Access for All",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Accessible Campus Map",
+                            ProjectSummary = "Creating an accessible map of campus facilities and routes.",
+                            SupervisorId = 2002
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Models.GroupChangeRequest", b =>
@@ -110,6 +154,44 @@ namespace EngageTrack.Migrations
                     b.HasIndex("StudentId");
 
                     b.ToTable("GroupMemberships");
+
+                    b.HasData(
+                        new
+                        {
+                            GroupId = 4001,
+                            StudentId = 1001,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4001,
+                            StudentId = 1002,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4001,
+                            StudentId = 1003,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4002,
+                            StudentId = 1004,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4002,
+                            StudentId = 1005,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4002,
+                            StudentId = 1006,
+                            StudentJob = "developer"
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
@@ -165,49 +247,98 @@ namespace EngageTrack.Migrations
                         new
                         {
                             UserId = 1001,
-                            UserEmail = "amara.okafor@gmail.com",
+                            UserEmail = "amara.okafor.student@mail.shu.ac.uk",
                             UserName = "Amara Okafor",
                             UserRole = "Student"
                         },
                         new
                         {
                             UserId = 1002,
-                            UserEmail = "jamie.patel@gmail.com",
+                            UserEmail = "jamie.patel.student@mail.shu.ac.uk",
                             UserName = "Jamie Patel",
                             UserRole = "Student"
                         },
                         new
                         {
                             UserId = 1003,
-                            UserEmail = "leila.morgan@gmail.com",
+                            UserEmail = "leila.morgan.student@mail.shu.ac.uk",
                             UserName = "Leila Morgan",
                             UserRole = "Student"
                         },
                         new
                         {
                             UserId = 1004,
-                            UserEmail = "theo.williams@gmail.com",
+                            UserEmail = "theo.williams.student@mail.shu.ac.uk",
                             UserName = "Theo Williams",
                             UserRole = "Student"
                         },
                         new
                         {
+                            UserId = 1005,
+                            UserEmail = "aisha.khan.student@mail.shu.ac.uk",
+                            UserName = "Aisha Khan",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1006,
+                            UserEmail = "oliver.james.student@mail.shu.ac.uk",
+                            UserName = "Oliver James",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1007,
+                            UserEmail = "priya.shah.student@mail.shu.ac.uk",
+                            UserName = "Priya Shah",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1008,
+                            UserEmail = "ellis.thompson.student@mail.shu.ac.uk",
+                            UserName = "Ellis Thompson",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1009,
+                            UserEmail = "mina.hassan.student@mail.shu.ac.uk",
+                            UserName = "Mina Hassan",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1010,
+                            UserEmail = "zara.adeyemi.student@mail.shu.ac.uk",
+                            UserName = "Zara Adeyemi",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1011,
+                            UserEmail = "noah.clarke.student@mail.shu.ac.uk",
+                            UserName = "Noah Clarke",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
                             UserId = 2001,
-                            UserEmail = "hannah.reed@gmail.com",
+                            UserEmail = "hannah.reed@shu.ac.uk",
                             UserName = "Hannah Reed",
                             UserRole = "Supervisor"
                         },
                         new
                         {
                             UserId = 2002,
-                            UserEmail = "samir.ahmed@gmail.com",
+                            UserEmail = "samir.ahmed@shu.ac.uk",
                             UserName = "Samir Ahmed",
                             UserRole = "Supervisor"
                         },
                         new
                         {
                             UserId = 3001,
-                            UserEmail = "maya.chen@gmail.com",
+                            UserEmail = "maya.chen@shu.ac.uk",
                             UserName = "Maya Chen",
                             UserRole = "ModuleLeader"
                         });
@@ -275,6 +406,72 @@ namespace EngageTrack.Migrations
                     b.ToTable("GitHubSyncStatuses");
                 });
 
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraActivity", b =>
+                {
+                    b.Property<int>("JiraActivityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("JiraActivityId"));
+
+                    b.Property<string>("ActivityType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("TaskKey")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("JiraActivityId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("JiraActivities");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraSyncStatus", b =>
+                {
+                    b.Property<int>("JiraSyncStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("JiraSyncStatusId"));
+
+                    b.Property<string>("ErrorMessage")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsConnected")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("LastSuccessfulSync")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("LastSyncSuccessful")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("JiraSyncStatusId");
+
+                    b.ToTable("JiraSyncStatuses");
+                });
+
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
                 {
                     b.HasOne("EngageTrack.Models.User", "Supervisor")
@@ -334,6 +531,17 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraActivity", b =>
                 {
                     b.HasOne("EngageTrack.Models.User", "Author")
                         .WithMany()
