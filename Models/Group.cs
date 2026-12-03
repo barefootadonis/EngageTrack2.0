@@ -18,5 +18,8 @@ namespace EngageTrack.Models
 
         public bool GroupIsActive { get; set; } = true;
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
+
+        [Required]
+        public string ModuleName { get; set; } = "Advanced Software Engineering";
     }
 }

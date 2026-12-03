@@ -40,6 +40,10 @@ namespace EngageTrack.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("ModuleName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("ProjectName")
                         .IsRequired()
                         .HasColumnType("longtext");
