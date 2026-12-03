@@ -1,6 +1,11 @@
-﻿@{
+﻿@model EngageTrack.Models.CreateGroupInput
+
+@{
     ViewData["Title"] = "Create Group";
     ViewData["FullWidth"] = true;
+
+    var students = (IEnumerable<EngageTrack.Models.User>)ViewBag.Students;
+    var supervisors = (IEnumerable<EngageTrack.Models.User>)ViewBag.Supervisors;
 }
 
 <section class="group-card">
@@ -14,13 +19,20 @@
 
         <div class="group-field">
             <label for="groupName">Group Name</label>
-            <input id="groupName" name="GroupName"
-                   class="group-short" type="text" required />
+            <input asp-for="GroupName" id="groupName"
+                   class="group-short" required />
+        </div>
+
+        <div class="group-field">
+            <label for="projectName">Project Name</label>
+            <input asp-for="ProjectName" id="projectName"
+                   class="group-project-width" required />
         </div>
 
         <div class="group-field">
             <label for="projectSummary">Project Summary</label>
-            <textarea id="projectSummary" name="ProjectSummary" rows="4"></textarea>
+            <textarea asp-for="ProjectSummary" id="projectSummary"
+                      class="group-project-width" rows="4" required></textarea>
         </div>
 
         <div class="group-field">
@@ -55,7 +67,7 @@
         </div>
 
         <div class="group-actions">
-            <button type="button">Create Group</button>
+            <button type="submit">Create Group</button>
         </div>
 
     </form>
@@ -510,3 +522,7 @@
 
     </script>
 }
+
+
+
+
