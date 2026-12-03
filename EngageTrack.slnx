@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="EngageTrack.csproj" />
+  <Project Path="EngageTrack2.0.Tests/EngageTrack2.0.Tests.csproj" />
 </Solution>
