@@ -127,6 +127,7 @@ public class GroupsController : Controller
                     ProjectName = input.ProjectName.Trim(),
                     ProjectSummary = input.ProjectSummary.Trim(),
                     SupervisorId = input.SupervisorId!.Value,
+                    CurrentMembers = studentIds.Count,
                     GroupIsActive = true,
                     DateCreated = DateTime.UtcNow
                 };
@@ -174,7 +175,7 @@ public class GroupsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id = 1)
+    public async Task<IActionResult> Details(int id)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -191,7 +192,7 @@ public class GroupsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Edit(int id = 1)
+    public async Task<IActionResult> Edit(int id)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
