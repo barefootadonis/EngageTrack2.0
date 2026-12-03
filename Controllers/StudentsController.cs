@@ -1,4 +1,4 @@
-﻿using EngageTrack.Data;
+using EngageTrack.Data;
 using EngageTrack.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -89,6 +89,7 @@ public class StudentsController : Controller
         var details = new StudentGroupDetails(
             GroupId: group.GroupId,
             GroupName: group.GroupName,
+            ModuleName: group.ModuleName,
             ProjectName: group.ProjectName,
             ProjectSummary: group.ProjectSummary ?? "",
             Members: members,
