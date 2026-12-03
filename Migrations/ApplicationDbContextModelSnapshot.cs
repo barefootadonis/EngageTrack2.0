@@ -46,8 +46,9 @@ namespace EngageTrack.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("MaxMembers")
-                        .HasColumnType("int");
+                    b.Property<string>("ModuleName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
 
                     b.Property<string>("ModuleName")
                         .IsRequired()
@@ -376,6 +377,101 @@ namespace EngageTrack.Migrations
                     b.ToTable("GitHubActivities");
                 });
 
+            modelBuilder.Entity("EngageTrack.Slices.Models.GitHubSyncStatus", b =>
+                {
+                    b.Property<int>("GitHubSyncStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("GitHubSyncStatusId"));
+
+                    b.Property<string>("ErrorMessage")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsConnected")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("LastSuccessfulSync")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("LastSyncSuccessful")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("GitHubSyncStatusId");
+
+                    b.ToTable("GitHubSyncStatuses");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraActivity", b =>
+                {
+                    b.Property<int>("JiraActivityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("JiraActivityId"));
+
+                    b.Property<string>("ActivityType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("TaskKey")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("JiraActivityId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("JiraActivities");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraSyncStatus", b =>
+                {
+                    b.Property<int>("JiraSyncStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("JiraSyncStatusId"));
+
+                    b.Property<string>("ErrorMessage")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsConnected")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("LastSuccessfulSync")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("LastSyncSuccessful")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("JiraSyncStatusId");
+
+                    b.ToTable("JiraSyncStatuses");
+                });
+
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
                 {
                     b.HasOne("EngageTrack.Models.User", "Supervisor")
@@ -435,6 +531,17 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.GitHubActivity", b =>
+                {
+                    b.HasOne("EngageTrack.Models.User", "Author")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("EngageTrack.Slices.Models.JiraActivity", b =>
                 {
                     b.HasOne("EngageTrack.Models.User", "Author")
                         .WithMany()

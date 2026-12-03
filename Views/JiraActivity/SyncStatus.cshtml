@@ -1,0 +1,29 @@
+﻿@model EngageTrack.Slices.Models.JiraActivityViewModel
+
+@{
+    ViewData["Title"] = "Jira Sync Status";
+}
+
+<div class="container mt-4">
+    <h2>Jira Synchronisation Status</h2>
+
+    @if (Model.SyncStatus != null)
+    {
+        <p>Connection Status: @(Model.SyncStatus.IsConnected ? "Connected" : "Disconnected")</p>
+
+        <p>Last Sync Successful: @(Model.SyncStatus.LastSyncSuccessful ? "Yes" : "No")</p>
+
+        <p>Last Successful Sync: @(Model.SyncStatus.LastSuccessfulSync?.ToString("dd/MM/yyyy HH:mm") ?? "No successful sync recorded")</p>
+
+        @if (!string.IsNullOrEmpty(Model.SyncStatus.ErrorMessage))
+        {
+            <p>@Model.SyncStatus.ErrorMessage</p>
+        }
+    }
+    else
+    {
+        <p>No Jira synchronisation information is available.</p>
+    }
+
+    <a asp-action="Index">Back to Jira Activity</a>
+</div>
