@@ -394,10 +394,6 @@
         text-decoration: none;
     }
 
-body {
-    background-color: #d6d2c4;
-}
-
 @media (max-width: 576px) {
     .group-card {
         --group-inset: 16px;
@@ -509,3 +505,20 @@ body {
 .request-actions {
     justify-content: flex-end;
 }
+
+.role-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    color: #333;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+    .role-select:focus {
+        outline: 2px solid #8052b5;
+        border-color: #8052b5;
+    }

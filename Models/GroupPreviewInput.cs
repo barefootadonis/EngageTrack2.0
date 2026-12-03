@@ -10,6 +10,8 @@ public class GroupPreviewInput
     [Required]
     public string GroupName { get; set; } = "";
 
+    public string? ModuleName { get; set; }
+
     [Required]
     public string ProjectName { get; set; } = "";
 

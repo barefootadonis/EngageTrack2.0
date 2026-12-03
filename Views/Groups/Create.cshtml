@@ -104,7 +104,14 @@
 
         <label data-role-field hidden>
             Project role
-            <input type="text" data-role placeholder="e.g. Developer" />
+            <select data-role class="role-select">
+                <option value="">Select a role</option>
+
+                @foreach (var role in EngageTrack.Models.ProjectRoles.AllowedRoles)
+                {
+                    <option value="@role">@role</option>
+                }
+            </select>
         </label>
 
         <div class="member-actions">
@@ -247,7 +254,7 @@
                     : "Hide role field";
             }
 
-            roleInput.addEventListener("input", updateRole);
+            roleInput.addEventListener("change", updateRole);
             roleButton.addEventListener("click", () => {
                 roleField.hidden = !roleField.hidden;
                 roleButton.setAttribute("aria-expanded", String(!roleField.hidden));
@@ -308,9 +315,9 @@
         form.addEventListener("submit", event => {
             const memberRows = Array.from(memberList.children);
 
-            if (memberRows.length < 2 || memberRows.length > 5) {
+            if (memberRows.length < 1 || memberRows.length > 5) {
                 event.preventDefault();
-                window.alert("Select between 2 and 5 students.");
+                window.alert("Select between 1 and 5 students.");
                 memberSearch.focus();
                 return;
             }
@@ -320,7 +327,7 @@
 
             if (missingRole) {
                 event.preventDefault();
-                window.alert("Enter a project role for each student.");
+                window.alert("Select a project role for each student.");
 
                 if (missingRole.querySelector("[data-role-field]").hidden) {
                     missingRole.querySelector("[data-add-role]").click();
