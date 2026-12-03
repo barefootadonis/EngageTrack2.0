@@ -8,15 +8,12 @@ namespace EngageTrack.Migrations
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.InsertData(
-                table: "GitHubActivities",
-                columns: new[] { "GitHubActivityId", "ActivityType", "Title", "UserId", "OccurredAt", "Url" },
-                values: new object[,]
-                {
-                    { 4, "Commit", "Updated project homepage", 1001, new DateTime(2026, 11, 25, 0, 0, 0), "https://github.com" },
-                    { 5, "Pull Request", "Added student dashboard", 1001, new DateTime(2026, 11, 24, 0, 0, 0), "https://github.com" },
-                    { 6, "Commit", "Fixed navigation layout", 1001, new DateTime(2026, 11, 23, 0, 0, 0), "https://github.com" }
-                });
+            migrationBuilder.Sql(
+                @"INSERT IGNORE INTO `GitHubActivities` (`GitHubActivityId`, `ActivityType`, `Title`, `UserId`, `OccurredAt`, `Url`)
+VALUES
+(4, 'Commit', 'Updated project homepage', 1001, '2026-11-25 00:00:00', 'https://github.com'),
+(5, 'Pull Request', 'Added student dashboard', 1001, '2026-11-24 00:00:00', 'https://github.com'),
+(6, 'Commit', 'Fixed navigation layout', 1001, '2026-11-23 00:00:00', 'https://github.com');");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
