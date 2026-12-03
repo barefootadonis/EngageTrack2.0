@@ -3,6 +3,9 @@
 @{
     ViewData["Title"] = "Review Group Change Requests";
     ViewData["FullWidth"] = true;
+
+    var destinationGroups = (Dictionary<int, List<EngageTrack.Models.Group>>)
+        ViewBag.DestinationGroups;
 }
 
 <section class="group-card request-page">
@@ -33,17 +36,124 @@
                       asp-route-id="@request.RequestId" method="post"
                       class="request-form">
                     <div class="group-field">
+                        <label for="target-@request.RequestId">
+                            Transfer Student To
+                        </label>
+                        <select name="targetGroupId" id="target-@request.RequestId" class="role-select" data-target-group required>
+                            <option value="">
+                                Select a group
+                            </option>
+
+                            @if (destinationGroups.TryGetValue(request.RequestId, out var groups))
+                            {
+                                foreach (var group in groups)
+                                {
+                                    <option value="@group.GroupId">
+                                        @group.GroupName - @group.ProjectName
+                                    </option>
+                                }
+                            }
+                            <option value="-1">
+                                + Create Individual Group
+                            </option>
+                        </select>
+                    </div>
+                    <div data-individual-group hidden>
+                        <h3>New Individual Group</h3>
+                        <p> The student's current supervisor will be retained</p>
+
+                        <div class="group-field">
+                            <label for="group-name-@request.RequestId">
+                                Group Name
+                            </label>
+
+                            <input type="text"
+                                   id="group-name-@request.RequestId"
+                                   name="newGroupName"
+                                   data-individual-field
+                                   disabled />
+
+                        </div>
+
+                        <div class="group-field">
+                            <label for="project-name-@request.RequestId">
+                                Project Name
+                            </label>
+
+                            <input type="text"
+                                   id="project-name-@request.RequestId"
+                                   name="newProjectName"
+                                   data-individual-field
+                                   disabled />
+                        </div>
+                        <div class="group-field">
+
+                            <label for="summary-@request.RequestId">
+                                Project Description
+                            </label>
+
+                            <textarea id="summary-@request.RequestId"
+                                      name="newProjectSummary"
+                                      rows="3"
+                                      data-individual-field
+                                      disabled></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="group-field">
                         <label for="notes-@request.RequestId">Additional Notes</label>
                         <textarea id="notes-@request.RequestId" name="notes"
                                   rows="2" maxlength="1000"></textarea>
                     </div>
 
                     <div class="dashboard-group-actions request-actions">
-                        <button type="submit" name="decision" value="Accepted">Accept</button>
-                        <button type="submit" name="decision" value="Rejected">Reject</button>
+                        <button type="submit" name="decision" value="Accepted">Accept &amp; Transfer</button>
+                        <button type="submit" name="decision" value="Rejected" formnovalidate>Reject</button>
                     </div>
                 </form>
             </article>
         }
     </div>
 </section>
+
+@section Scripts {
+    <script>
+
+        document.querySelectorAll(".request-form").forEach(form => {
+
+            const targetGroup =
+                form.querySelector("[data-target-group]");
+
+            const individualGroup =
+                form.querySelector("[data-individual-group]");
+
+            const individualFields =
+                form.querySelectorAll("[data-individual-field]");
+
+            function updateGroupSelection() {
+
+                const creatingIndividual =
+                    targetGroup.value === "-1";
+
+                individualGroup.hidden = !creatingIndividual;
+
+                individualFields.forEach(field => {
+
+                    field.required = creatingIndividual;
+                    field.disabled = !creatingIndividual;
+
+                });
+            }
+
+            targetGroup.addEventListener(
+                "change", updateGroupSelection
+            );
+
+            updateGroupSelection();
+
+        });
+
+    </script>
+}

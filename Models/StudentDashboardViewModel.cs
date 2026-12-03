@@ -9,6 +9,7 @@ public sealed record StudentDashboardViewModel(
 public sealed record StudentGroupDetails(
     int GroupId,
     string GroupName,
+    string ModuleName,
     string ProjectName,
     string ProjectSummary,
     IReadOnlyList<StudentGroupMember> Members,
