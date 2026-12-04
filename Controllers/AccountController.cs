@@ -190,8 +190,8 @@ namespace EngageTrack.Controllers
         [AllowAnonymous]
         public IActionResult AccessDenied()
         {
-            return StatusCode(403,
-                "Access denied. You do not have permission to access this page.");
+            Response.StatusCode = 403;
+            return View();
         }
 
         [HttpPost]

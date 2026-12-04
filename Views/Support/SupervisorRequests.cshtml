@@ -1,0 +1,87 @@
+﻿@model IEnumerable<EngageTrack.Models.SupportRequest>
+
+@{
+    ViewData["Title"] = "Support Requests";
+}
+
+<h1>Support Requests</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="status">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<p>View support requests submitted by your assigned students.</p>
+
+@if (!Model.Any())
+{
+    <p>You have no support requests.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Request ID</th>
+                    <th scope="col">Student ID</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Date Submitted</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td>@request.RequestId</td>
+                        <td>@request.StudentId</td>
+                        <td>@request.Category</td>
+                        <td>@request.Description</td>
+                        <td>
+                            @request.CreatedAt.ToString("dd/MM/yyyy HH:mm") UTC
+                        </td>
+                        <td>@request.Status</td>
+
+                        <td>
+                            <a asp-controller="Support"
+                               asp-action="Respond"
+                               asp-route-id="@request.RequestId"
+                               class="btn btn-primary btn-sm mb-2">
+                                Respond
+                            </a>
+
+                            @if (request.Status != "Resolved")
+                            {
+                                <form asp-controller="Support"
+                                      asp-action="Resolve"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@request.RequestId" />
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Mark as Resolved
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span>Completed</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

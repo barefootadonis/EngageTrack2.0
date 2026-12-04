@@ -1,0 +1,73 @@
+﻿@model EngageTrack.Models.SupportResponseViewModel
+
+@{
+    ViewData["Title"] = "Respond to Support Request";
+}
+
+<h1>Respond to Support Request</h1>
+
+<p>Compose an email response to your student.</p>
+
+<form asp-controller="Support"
+      asp-action="Respond"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="RequestId" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="StudentName"
+               class="form-label">Student Name</label>
+
+        <input asp-for="StudentName"
+               class="form-control"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StudentEmail"
+               class="form-label">Student Email</label>
+
+        <input asp-for="StudentEmail"
+               class="form-control"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Subject"
+               class="form-label"></label>
+
+        <input asp-for="Subject"
+               class="form-control"
+               maxlength="200" />
+
+        <span asp-validation-for="Subject"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Message"
+               class="form-label"></label>
+
+        <textarea asp-for="Message"
+                  class="form-control"
+                  rows="6"
+                  maxlength="5000"></textarea>
+
+        <span asp-validation-for="Message"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Send Response
+    </button>
+
+    <a asp-action="SupervisorRequests"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
