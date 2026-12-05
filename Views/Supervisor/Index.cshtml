@@ -3,6 +3,8 @@
     ViewData["Title"] = "My Groups";
 }
 
+<section class="student-dashboard">
+    <div class="student-dashboard-panel">
 <h2>My Groups</h2>
 <p><a asp-action="Create" class="btn btn-primary">Create New Group</a></p>
 
@@ -23,6 +25,7 @@
     <button type="submit" class="btn btn-primary">Apply Filters</button>
     <a asp-controller="Supervisor" asp-action="Index" class="btn btn-secondary">Clear Filters</a>
 </form>
+
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -53,3 +56,5 @@
         }
     </tbody>
 </table>
+</div>
+</section>

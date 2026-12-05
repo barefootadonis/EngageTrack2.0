@@ -1,15 +1,17 @@
-﻿@* @model View_MLDashboardModel
+﻿@model View_MLDashboard
 @{
     ViewData["Title"] = "Module Leader Dashboard";
 }
 
+<section class="student-dashboard">
+    <div class="student-dashboard-panel">
 <h2>@ViewData["Title"]</h2>
+
 <div class="row">
     <div class="col-md-6">
         <h3>Module Leader Information</h3>
-        <p><strong>Name:</strong> @Model.ModuleLeader.Name</p>
-        <p><strong>Email:</strong> @Model.ModuleLeader.Email</p>
-        <p><strong>Department:</strong> @Model.ModuleLeader.Department</p>
+        <p><strong>Name:</strong> @Model.UserName</p>
+        <p><strong>Email:</strong> @Model.UserEmail</p>
     </div>
     <div class="col-md-6">
         <div class="card">
@@ -19,6 +21,42 @@
         </div>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5>Groups With No Activity</h5>
+                <h3>@Model.GroupsIsInactive</h3>
+            </div>
+        </div>
+    </div>
+    <table class="table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Group</th>
+                <th>Supervisor</th>
+                <th>Members</th>
+                <th>Change Requests</th>
+                <th>Activity Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Model.Groups)
+            {
+                <tr>
+                    <td>@group.GroupName</td>
+                    <td>@group.SupervisorName</td>
+                    <td>@group.CurrentMembers / @group.MaxMembers</td>
+                    <td>@(group.GroupChangeRequest ? "Yes" : "No")</td>
+                    <td>@(group.GroupIsActive ? "Active" : "No Activity")</td>
+                    <td>
+                        <a asp-action="GroupOverview" asp-route-id="@group.GroupId" class="btn btn-info">View Details</a>
+                        <a asp-action="Edit" asp-route-id="@group.GroupId" class="btn btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@group.GroupId" class="btn btn-danger">Delete</a>
+                </tr>
+            }
+    </table>
+    </div>
 <div class="row">
     <div class="col-md-12">
         <h5>Groups With Change Requests</h5>
@@ -35,12 +73,12 @@
                 @foreach (var student in Model.Students)
                 {
                     <tr>
-                        <td>@student.Name</td>
-                        <td>@student.Email</td>
+                        <td>@student.UserName</td>
+                        <td>@student.UserEmail</td>
                         <td>
-                            <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-info">View Details</a>
-                            <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-warning">Edit</a>
-                            <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-danger">Delete</a>
+                            <a asp-action="Details" asp-route-id="@student.UserId" class="btn btn-info">View Details</a>
+                            <a asp-action="Edit" asp-route-id="@student.UserId" class="btn btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@student.UserId" class="btn btn-danger">Delete</a>
                         </td>
                     </tr>
                 }
@@ -56,4 +94,6 @@
     <div class="col-md-12">
         <a asp-action="Index" class="btn btn-primary">Back to Home</a>
     </div>
-</div> *@
+</div>
+</div>
+</section>
