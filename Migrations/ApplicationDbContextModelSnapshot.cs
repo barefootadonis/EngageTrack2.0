@@ -49,10 +49,6 @@ namespace EngageTrack.Migrations
                     b.Property<int>("MaxMembers")
                         .HasColumnType("int");
 
-                    b.Property<string>("ModuleName")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
                     b.Property<string>("ProjectName")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -191,6 +187,53 @@ namespace EngageTrack.Migrations
                             StudentId = 1006,
                             StudentJob = "developer"
                         });
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.StudentProfile", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("ProfileId"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int?>("GroupId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("LastUpdated")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Skills")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProfileId");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("StudentProfiles");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
@@ -472,12 +515,14 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
-                {
+               {
                     b.HasOne("EngageTrack.Models.User", "Supervisor")
                         .WithMany()
                         .HasForeignKey("SupervisorId");
 
                     b.Navigation("Supervisor");
+
+                    b.Navigation("Members");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.GroupChangeRequest", b =>
@@ -500,7 +545,7 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.GroupMembership", b =>
-                {
+               {
                     b.HasOne("EngageTrack.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
@@ -518,8 +563,18 @@ namespace EngageTrack.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("EngageTrack.Models.StudentProfile", b =>
+               {
+                    b.HasOne("EngageTrack.Models.Group", "Group")
+                        .WithMany("Members")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Group");
+                });
+
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
-                {
+               {
                     b.HasOne("EngageTrack.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")

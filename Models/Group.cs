@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 namespace EngageTrack.Models
 {
     public class Group
@@ -25,5 +26,8 @@ namespace EngageTrack.Models
 
         [Required]
         public string ModuleName { get; set; } = "Advanced Software Engineering";
+        [NotMapped]
+        public object? SupervisorName { get; set; }
+        public List<StudentProfile> Members { get; set; } = new List<StudentProfile>();
     }
 }
