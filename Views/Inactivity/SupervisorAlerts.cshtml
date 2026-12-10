@@ -1,0 +1,61 @@
+﻿@model List<EngageTrack.Services.InactivityResult>
+
+@{
+    ViewData["Title"] = "Supervisor Inactivity Alerts";
+}
+
+<div class="container mt-4">
+    <h2>Student Inactivity Alerts</h2>
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        foreach (var alert in Model)
+        {
+            <div class="alert alert-warning">
+                <h5>Student Activity Reminder</h5>
+
+                <p><strong>Student:</strong> @alert.StudentName</p>
+
+                <p>No recorded activity in the last 7 days:</p>
+
+                @if (alert.GitHubInactive)
+                {
+                    <p>GitHub: No recent activity recorded.</p>
+                }
+
+                @if (alert.JiraInactive)
+                {
+                    <p>Jira: No recent activity recorded.</p>
+                }
+
+                <hr />
+
+                <form method="post" action="/Inactivity/SaveFollowUp">
+                    <input type="hidden" name="studentId" value="@alert.UserId" />
+
+                    <label>Follow-up note</label>
+                    <textarea name="note" class="form-control" required></textarea>
+
+                    <button type="submit" class="btn btn-primary mt-2">Save follow-up</button>
+                </form>
+
+                <form method="post" action="/Inactivity/DismissAlert" class="mt-2">
+                    <input type="hidden" name="studentId" value="@alert.UserId" />
+                    <button type="submit" class="btn btn-secondary">Dismiss alert</button>
+                </form>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No student inactivity alerts at the moment.</p>
+    }
+</div>
+
+

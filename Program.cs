@@ -1,4 +1,5 @@
 using EngageTrack.Data;
+using EngageTrack.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,8 @@ string _GetConnStringName = builder.Configuration.GetConnectionString("DefaultCo
 builder.Services.AddDbContext<ApplicationDbContext>(options=>options.UseMySql(_GetConnStringName, ServerVersion.AutoDetect(_GetConnStringName)));
 
 builder.Services.AddScoped<EngageTrack.Services.CurrentStudent>();
+
+builder.Services.AddScoped<InactivityTriggerService>();
 
 var app = builder.Build();
 
