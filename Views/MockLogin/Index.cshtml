@@ -1,11 +1,11 @@
 ﻿@model IReadOnlyList<EngageTrack.Models.User>
 
 @{
-    ViewData["Title"] = "Development Login";
+    ViewData["Title"] = "Login";
     var selectedRole = (string)ViewData["SelectedRole"]!;
 }
 
-<h1>Development Login</h1>
+<h1>Login</h1>
 
 @if (User.Identity?.IsAuthenticated == true)
 {
