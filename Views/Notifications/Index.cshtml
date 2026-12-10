@@ -1,0 +1,150 @@
+﻿@model EngageTrack.Controllers.NotificationsViewModel
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="container mt-4 notifications-page">
+
+    <h2 class="mb-4">Notifications</h2>
+
+    @if (TempData["NotificationMessage"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["NotificationMessage"]
+        </div>
+    }
+
+    @if (!Model.IsSupervisor)
+    {
+        <h4>My Activity Notifications</h4>
+
+        @if (Model.StudentResult == null)
+        {
+            <div class="alert alert-danger">
+                Unable to load your activity status.
+            </div>
+        }
+        else if (Model.StudentResult.IsInactive)
+        {
+            <div class="alert alert-warning notification-card">
+                <h5>Activity Reminder</h5>
+
+                <p>
+                    We haven't recorded activity from the following
+                    sources in the last 7 days:
+                </p>
+
+                @if (Model.StudentResult.GitHubInactive)
+                {
+                    <p>GitHub: No recent activity recorded.</p>
+                }
+
+                @if (Model.StudentResult.JiraInactive)
+                {
+                    <p>Jira: No recent activity recorded.</p>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-success notification-card">
+                <h5>Good work!</h5>
+
+                <p>
+                    Your GitHub and Jira activity have both been
+                    recorded within the last 7 days. Keep it up!
+                </p>
+            </div>
+        }
+    }
+    else
+    {
+        <h4>Student Inactivity Alerts</h4>
+
+        @if (Model.SupervisorAlerts.Any())
+        {
+            @foreach (var alert in Model.SupervisorAlerts)
+            {
+                <div class="alert alert-warning notification-card">
+
+                    <h5>Student Activity Reminder</h5>
+
+                    <p>
+                        <strong>Student:</strong>
+                        @alert.StudentName
+                    </p>
+
+                    <p>
+                        No recorded activity in the last 7 days:
+                    </p>
+
+                    @if (alert.GitHubInactive)
+                    {
+                        <p>GitHub: No recent activity recorded.</p>
+                    }
+
+                    @if (alert.JiraInactive)
+                    {
+                        <p>Jira: No recent activity recorded.</p>
+                    }
+
+                    <hr />
+
+                    <form asp-controller="Notifications"
+                          asp-action="SaveFollowUp"
+                          method="post">
+
+                        <input type="hidden"
+                               name="studentId"
+                               value="@alert.UserId" />
+
+                        <label for="note-@alert.UserId">
+                            Follow-up note
+                        </label>
+
+                        <textarea id="note-@alert.UserId"
+                                  name="note"
+                                  class="form-control"
+                                  rows="3"
+                                  required></textarea>
+
+                        <button type="submit"
+                                class="btn btn-primary mt-2">
+                            Save follow-up
+                        </button>
+                    </form>
+
+                    <form asp-controller="Notifications"
+                          asp-action="DismissAlert"
+                          method="post"
+                          class="mt-2">
+
+                        <input type="hidden"
+                               name="studentId"
+                               value="@alert.UserId" />
+
+                        <button type="submit"
+                                class="btn btn-secondary">
+                            Dismiss alert
+                        </button>
+                    </form>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-success">
+                <h5>All clear!</h5>
+
+                <p>
+                    There are currently no student inactivity alerts
+                    for your assigned groups.
+                </p>
+            </div>
+        }
+    }
+
+</div>
+

@@ -947,3 +947,40 @@ img {
                     border-color: #8052b5;
                 }
         }
+
+        /* Notifications page */
+    .notifications-page {
+        padding-bottom: 30px;
+    }
+
+    .notifications-page h2 {
+        margin-bottom: 20px;
+    }
+
+    .notifications-page h4 {
+        margin-bottom: 18px;
+    }
+
+    .notification-card {
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .notification-card h5 {
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .notification-card textarea {
+        resize: vertical;
+        margin-top: 8px;
+    }
+
+    .notification-card button {
+        margin-right: 8px;
+    }
+
+
+
+
