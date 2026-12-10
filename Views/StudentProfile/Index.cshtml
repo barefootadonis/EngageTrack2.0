@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Student Profile";
+    var user = ViewBag.User as EngageTrack.Models.User;
+    var studentProfile = ViewBag.StudentProfile as EngageTrack.Models.StudentProfile;
+}
+<section class="student-dashboard">
+    <div class="student-dashboard-panel">
+    <h1>Student Profile</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>@user?.UserName</h5>
+                </div>
+                <div class="card-body">
+                    @if (studentProfile != null)
+                    {
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label"><strong>User Name:</strong></label>
+                                <p>@studentProfile.FirstName</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label class="form-label"><strong>Email:</strong></label>
+                                <p>@studentProfile.Email</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label class="form-label"><strong>Phone Number:</strong></label>
+                                <p>@studentProfile.PhoneNumber</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label class="form-label"><strong>Skills:</strong></label>
+                                <p>@studentProfile.Skills</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label class="form-label"><strong>Last Updated:</strong></label>
+                                <p>@studentProfile.LastUpdated.ToString("g")</p>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No profile data found for this student.</p>
+                    }
+                </div> 
+            </div>
+        </div>
+    </div>
+        <div class="dashboard-group-actions"> 
+            <a asp-controller="Students" asp-action="EditProfile"
+               asp-route-id="@user.UserId">
+                Edit Profile
+            </a>
+        </div>
+</div>
+</section>
