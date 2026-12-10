@@ -1,5 +1,5 @@
-
 using EngageTrack.Data;
+using EngageTrack.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
@@ -18,10 +18,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(_GetConnStringName,
         ServerVersion.AutoDetect(_GetConnStringName)));
 
-builder.Services.AddScoped<EngageTrack.Services.CurrentStudent>();
-
-// Register email service
-builder.Services.AddScoped<EngageTrack.Services.EmailService>();
+builder.Services.AddScoped<CurrentStudent>();
+builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<InactivityTriggerService>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

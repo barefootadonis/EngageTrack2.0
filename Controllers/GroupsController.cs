@@ -45,41 +45,84 @@ public class GroupsController : Controller
             .ToListAsync();
     }
 
+    private async Task<User?> GetGroupCreator()
+    {
+        var claim = User.FindFirst("EngageTrackUserId")?.Value;
+
+        if (User.Identity?.IsAuthenticated != true ||
+            !int.TryParse(claim, out var userId))
+        {
+            return null;
+        }
+
+        return await _context.Users.AsNoTracking()
+            .SingleOrDefaultAsync(user => user.UserId == userId &&
+                (user.UserRole == "Student" || user.UserRole == "Supervisor"));
+    }
+
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        if (_currentStudent.GetUserId(User) is not int studentId)
+        var creator = await GetGroupCreator();
+
+        if (creator is null)
         {
             return Unauthorized();
         }
 
-        if (!await AvailableStudents().AnyAsync(user => user.UserId == studentId))
+        var input = new CreateGroupInput();
+
+        if (creator.UserRole == "Student")
         {
-            return Conflict("You must be an available student to create a group.");
+            if (!await AvailableStudents().AnyAsync(user => user.UserId == creator.UserId))
+            {
+                return Conflict("You must be an available student to create a group.");
+            }
+
+            ViewBag.CurrentStudentId = creator.UserId;
+            input.Members = new()
+        {
+            new CreateGroupMemberInput { StudentId = creator.UserId }
+        };
+        }
+        else
+        {
+            input.Members = new();
+            input.SupervisorId = creator.UserId;
+            ViewData["SupervisorCreating"] = true;
         }
 
         await LoadCreateOptions();
-        ViewBag.CurrentStudentId = studentId;
-
-        return View(new CreateGroupInput
-        {
-            Members = new() { new CreateGroupMemberInput { StudentId = studentId } }
-        });
+        return View(input);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateGroupInput input)
     {
-        if (_currentStudent.GetUserId(User) is not int studentId)
+        var creator = await GetGroupCreator();
+
+        if (creator is null)
         {
             return Unauthorized();
         }
 
-        ViewBag.CurrentStudentId = studentId;
+        var isStudent = creator.UserRole == "Student";
+
+        if (isStudent)
+        {
+            ViewBag.CurrentStudentId = creator.UserId;
+        }
+        else
+        {
+            input.SupervisorId = creator.UserId;
+            ModelState.Remove(nameof(CreateGroupInput.SupervisorId));
+            ViewData["SupervisorCreating"] = true;
+        }
+
         var studentIds = input.Members.Select(member => member.StudentId).ToList();
 
-        if (!studentIds.Contains(studentId))
+        if (isStudent && !studentIds.Contains(creator.UserId))
         {
             ModelState.AddModelError("", "You must be a member of the group you create.");
         }
@@ -148,7 +191,9 @@ public class GroupsController : Controller
                 await transaction.CommitAsync();
 
                 TempData["GroupCreated"] = $"Group '{group.GroupName}' was created.";
-                return RedirectToAction("Index", "Students");
+                return isStudent
+                    ? RedirectToAction("Index", "Students")
+                    : RedirectToAction("Index", "Supervisor");
             }
         }
 

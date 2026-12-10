@@ -54,6 +54,12 @@ namespace EngageTrack.Data
                     membership.StudentId
                 });
 
+            builder.Entity<StudentProfile>()
+                .HasOne(sp => sp.Group)
+                .WithMany(g => g.Members)
+                .HasForeignKey(sp => sp.GroupId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             builder.Entity<GitHubActivity>()
                 .HasOne(activity => activity.Author)
                 .WithMany()
@@ -296,6 +302,8 @@ namespace EngageTrack.Data
 
         public DbSet<Group> Groups { get; set; }
 
+        public DbSet<StudentProfile> StudentProfiles { get; set; }
+
         public DbSet<GroupMembership> GroupMemberships { get; set; }
 
         public DbSet<GroupChangeRequest> GroupChangeRequests { get; set; }
@@ -315,5 +323,6 @@ namespace EngageTrack.Data
         public DbSet<JiraActivity> JiraActivities { get; set; }
 
         public DbSet<JiraSyncStatus> JiraSyncStatuses { get; set; }
+        public DbSet<InactivityFollowUp> InactivityFollowUps { get; set; }
     }
 }

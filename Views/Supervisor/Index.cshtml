@@ -3,8 +3,17 @@
     ViewData["Title"] = "My Groups";
 }
 
+<section class="student-dashboard">
+    <div class="student-dashboard-panel">
 <h2>My Groups</h2>
-<p><a asp-action="Create" class="btn btn-primary">Create New Group</a></p>
+        @if (TempData["GroupCreated"] is string message)
+        {
+            <p role="status">@message</p>
+        }
+<div class="d-flex flex-wrap gap-2 mb-2">
+    <a asp-controller="Groups" asp-action="Create" class="btn btn-primary">Create New Group</a>
+    <a asp-controller="GroupChangeRequests" asp-action="Review" class="btn btn-primary">Review Group Change Requests</a>
+</div>
 
 <form method="get" asp-controller="Supervisor" asp-action="Index">
     <label for="searchTerm">Search Groups:</label>
@@ -23,6 +32,7 @@
     <button type="submit" class="btn btn-primary">Apply Filters</button>
     <a asp-controller="Supervisor" asp-action="Index" class="btn btn-secondary">Clear Filters</a>
 </form>
+
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -47,9 +57,11 @@
                 <td>@(group.GroupChangeRequest ? "Yes" : "No")</td>
                 <td>@(group.GroupIsActive ? "Yes" : "No")</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@group.GroupId" class="btn btn-info">View Details</a>
+                    <a asp-controller="Groups" asp-action="Details" asp-route-id="@group.GroupId" class="btn btn-info">View Details</a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
+</div>
+</section>

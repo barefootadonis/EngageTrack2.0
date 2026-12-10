@@ -1,0 +1,58 @@
+﻿@model StudentProfile
+
+@{
+    ViewData["Title"] = "Student Profile"; 
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+    <h2>Student Profile</h2>
+            <hr />
+    <div class="card">
+        <div class="card-header">
+            <h4>@Model.FirstName</h4>
+        </div>
+        <div class="card-body">
+            <div class="mb-4">
+                <h5>About Me</h5>
+                <p>@Model.StudentId</p>
+            </div>
+            <div class="mb-4">
+                <h5>Skills</h5>
+                @if (!string.IsNullOrEmpty(Model.Skills))
+                {
+                    <ul>
+                        @foreach (var skill in Model.Skills.Split(','))
+                        {
+                            <li>@skill.Trim()</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No skills listed.</p>
+                }
+            </div>
+            <div class="mb-4">
+                <h5>Last Updated</h5>
+                <p>@Model.LastUpdated.ToString("dd/MM/yyyy")</p>
+            </div>
+            <div class="mb-4">
+                <h5>Contact Information</h5>
+                <dl class="row">
+                    <dt class="col-sm-3">Email</dt>
+                    <dd class="col-sm-9">@Model.Email</dd>
+                    <dt class="col-sm-3">Phone</dt>
+                    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <br />
+    <a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-primary">Edit Profile</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+</div>
+</div>
+

@@ -20,6 +20,9 @@ namespace EngageTrack.Models
         [Required]
         public string UserRole { get; set; } = string.Empty;
 
+        //public DateTime? LastUsedAtUtc { get; set; }
+
+
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (string.Equals(UserRole, "Student", StringComparison.OrdinalIgnoreCase) &&
