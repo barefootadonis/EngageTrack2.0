@@ -4,9 +4,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
+if (builder.Environment.IsDevelopment())
+{
+    builder.Configuration.AddUserSecrets(
+        "de7bfba3-4b2d-4efb-9253-9de6dd3d0a2a");
+
+    builder.Configuration.AddEnvironmentVariables();
+}
 
 builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
-
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<ApplicationDbContext>();
