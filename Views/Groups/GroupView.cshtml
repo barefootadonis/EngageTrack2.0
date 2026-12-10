@@ -8,8 +8,9 @@
 <section class="student-dashboard" aria-labelledby="dashboardTitle">
     <div class="student-dashboard-panel">
         <h1 id="dashboardTitle">@Model.GroupName</h1>
+        <p><strong>Module:</strong> @Model.ModuleName</p>
 
-        @if (ViewData["PreviewMessage"] is string message)
+        @if (ViewData["GroupEditMessage"] is string message)
         {
             <p role="status">@message</p>
         }
@@ -78,21 +79,6 @@
                         }
                     </section>
 
-                    @if (ViewData["PreviewToken"] is System.Guid previewToken)
-                {
-                    <form class="dashboard-group-actions"
-                          asp-controller="Groups" asp-action="Save"
-                          asp-route-id="@Model.Id" method="post">
-                        <input type="hidden" name="previewToken" value="@previewToken" />
-
-                        <a asp-controller="Groups" asp-action="Details"
-                           asp-route-id="@Model.Id">Cancel Preview</a>
-
-                        <button type="submit">Save Changes</button>
-                    </form>
-                }
-                else
-                {
                     <div class="dashboard-group-actions">
                         <button type="button" disabled>Group Engagement Activity</button>
                         <button type="button" disabled>Deactivate Group</button>
@@ -100,7 +86,6 @@
                         <a asp-controller="Groups" asp-action="Edit"
                            asp-route-id="@Model.Id">Edit Group Details</a>
                     </div>
-                }
                 </div>
             </div>
         </div>

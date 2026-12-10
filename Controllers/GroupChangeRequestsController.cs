@@ -205,15 +205,39 @@ public class GroupChangeRequestsController : Controller
             return Forbid();
         }
 
-        var requests = await LoadRows(RequestsForStaff(staffId)
-            .Where(request => request.Status == Pending));
+        var pendingRequests = RequestsForStaff(staffId)
+            .Where(request => request.Status == Pending);
+
+        var requests = await LoadRows(pendingRequests);
+
+        var requestGroups = await pendingRequests
+            .Select(request => new
+            {
+                request.RequestId,
+                request.GroupId
+            })
+            .ToListAsync();
+
+        var availableGroups = await _context.Groups
+            .AsNoTracking()
+            .Where(group => group.GroupIsActive)
+            .Where(group => _context.GroupMemberships.Count(member => member.GroupId == group.GroupId) < 5)
+            .OrderBy(group => group.GroupName)
+            .ToListAsync();
+
+        ViewBag.DestinationGroups = requestGroups.ToDictionary(
+            request => request.RequestId,
+            request => availableGroups
+                .Where(group => group.GroupId != request.GroupId)
+                .ToList()
+            );
 
         return View(requests);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Decide(int id, string decision, string? notes)
+    public async Task<IActionResult> Decide(int id, string decision, string? notes, int? targetGroupId, string? newGroupName, string? newProjectName, string? newProjectSummary)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -225,22 +249,173 @@ public class GroupChangeRequestsController : Controller
             return BadRequest("Choose Accept or Reject.");
         }
 
-        notes = notes?.Trim();
-        if (notes?.Length > 1000)
+        IActionResult Fail(string message)
         {
-            TempData["GroupChangeMessage"] = "Notes must be 1,000 characters or fewer.";
+            TempData["GroupChangeMessage"] = message;
             return RedirectToAction(nameof(Review));
         }
 
-        var changed = await RequestsForStaff(staffId)
-            .Where(request => request.RequestId == id && request.Status == Pending)
-            .ExecuteUpdateAsync(update => update
-                .SetProperty(request => request.Status, decision)
-                .SetProperty(request => request.Notes, notes));
+        notes = notes?.Trim();
+        if (notes?.Length > 1000)
+        {
+            return Fail("Notes must be 1,000 characters or fewer.");
+        }
 
-        TempData["GroupChangeMessage"] = changed == 1
-            ? $"Request {decision.ToLowerInvariant()}."
-            : "That request is no longer available to review.";
+        await using var transaction = await _context.Database
+            .BeginTransactionAsync(IsolationLevel.Serializable);
+
+        var request = await RequestsForStaff(staffId)
+            .SingleOrDefaultAsync(request =>
+                request.RequestId == id &&
+                request.Status == Pending);
+
+        if (request is null)
+        {
+            return Fail("That request is no longer available to review.");
+        }
+
+        if (decision == Rejected)
+        {
+            request.Status = Rejected;
+            request.Notes = notes;
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            TempData["GroupChangeMessage"] = "Request rejected.";
+
+            return RedirectToAction(nameof(Review));
+        }
+
+        if (targetGroupId is null)
+        {
+            return Fail("Select a destination group.");
+        }
+
+        var originalGroup = await _context.Groups
+            .SingleOrDefaultAsync(group =>
+                group.GroupId == request.GroupId &&
+                group.GroupIsActive);
+
+        if (originalGroup is null)
+        {
+            return Fail("The student's original group is no longer active.");
+        }
+
+        var activeMemberships = await _context.GroupMemberships
+            .Where(member => member.StudentId == request.StudentId &&
+                _context.Groups.Any(group =>
+                    group.GroupId == member.GroupId &&
+                    group.GroupIsActive))
+            .Take(2)
+            .ToListAsync();
+
+        if (activeMemberships.Count != 1 ||
+            activeMemberships[0].GroupId != request.GroupId)
+        {
+            return Fail("The student's group membership has changed.");
+        }
+
+        var oldMembership = activeMemberships[0];
+
+        Group destinationGroup;
+        string studentRole = "developer";
+
+        if (targetGroupId == -1)
+        {
+            if (string.IsNullOrWhiteSpace(newGroupName) ||
+                string.IsNullOrWhiteSpace(newProjectName) ||
+                string.IsNullOrWhiteSpace(newProjectSummary))
+            {
+                return Fail("Complete all the new group details.");
+            }
+
+            if (!await _context.Users.AnyAsync(user =>
+                user.UserId == originalGroup.SupervisorId &&
+                user.UserRole == "Supervisor"))
+            {
+                return Fail("The original group has no valid supervisor.");
+            }
+
+            destinationGroup = new Group
+            {
+                GroupName = newGroupName.Trim(),
+                ProjectName = newProjectName.Trim(),
+                ProjectSummary = newProjectSummary.Trim(),
+                ModuleName = originalGroup.ModuleName,
+                SupervisorId = originalGroup.SupervisorId,
+                GroupIsActive = true,
+                DateCreated = DateTime.UtcNow
+            };
+
+            _context.Groups.Add(destinationGroup);
+        }
+
+        else
+        {
+            if (targetGroupId == request.GroupId)
+            {
+                return Fail("Select a different group.");
+            }
+
+            var existingGroup = await _context.Groups
+                .SingleOrDefaultAsync(group =>
+                    group.GroupId == targetGroupId &&
+                    group.GroupIsActive);
+
+            if (existingGroup is null)
+            {
+                return Fail("The selected group is no longer available.");
+            }
+
+            var memberCount = await _context.GroupMemberships
+                .CountAsync(member =>
+                    member.GroupId == existingGroup.GroupId);
+
+            if (memberCount >= 5)
+            {
+                return Fail("The selected group is full.");
+            }
+
+            var alreadyMember = await _context.GroupMemberships
+                .AnyAsync(member =>
+                    member.GroupId == existingGroup.GroupId &&
+                    member.StudentId == request.StudentId);
+
+            if (alreadyMember)
+            {
+                return Fail("The student already belongs to this group.");
+            }
+
+            destinationGroup = existingGroup;
+        }
+
+        var hasRemainingMembers = await _context.GroupMemberships
+        .AnyAsync(member =>
+            member.GroupId == originalGroup.GroupId &&
+            member.StudentId != request.StudentId);
+
+        _context.GroupMemberships.Remove(oldMembership);
+
+        _context.GroupMemberships.Add(new GroupMembership
+        {
+            Group = destinationGroup,
+            StudentId = request.StudentId,
+            StudentJob = studentRole
+        });
+
+        if (!hasRemainingMembers)
+        {
+            originalGroup.GroupIsActive = false;
+        }
+
+        request.Status = Accepted;
+        request.Notes = notes;
+
+        await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        TempData["GroupChangeMessage"] = $"Student successfully transferred to {destinationGroup.GroupName}.";
 
         return RedirectToAction(nameof(Review));
     }

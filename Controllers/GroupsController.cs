@@ -84,14 +84,21 @@ public class GroupsController : Controller
             ModelState.AddModelError("", "You must be a member of the group you create.");
         }
 
-        if (studentIds.Count is < 2 or > 5)
+        if (studentIds.Count is < 1 or > 5)
         {
-            ModelState.AddModelError("", "Select between 2 and 5 students.");
+            ModelState.AddModelError("", "Select between 1 and 5 students.");
         }
 
         if (studentIds.Distinct().Count() != studentIds.Count)
         {
             ModelState.AddModelError("", "Select each student only once.");
+        }
+
+        if (input.Members.Any(member =>
+    !ProjectRoles.AllowedRoles.Contains(member.StudentJob)))
+        {
+            ModelState.AddModelError("",
+                "Select a valid project role for each student.");
         }
 
         if (ModelState.IsValid)
@@ -120,6 +127,7 @@ public class GroupsController : Controller
                     ProjectName = input.ProjectName.Trim(),
                     ProjectSummary = input.ProjectSummary.Trim(),
                     SupervisorId = input.SupervisorId!.Value,
+                    CurrentMembers = studentIds.Count,
                     GroupIsActive = true,
                     DateCreated = DateTime.UtcNow
                 };
@@ -167,7 +175,7 @@ public class GroupsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id = 1)
+    public async Task<IActionResult> Details(int id)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -184,7 +192,7 @@ public class GroupsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Edit(int id = 1)
+    public async Task<IActionResult> Edit(int id)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -279,6 +287,7 @@ public class GroupsController : Controller
         {
             Id = id,
             GroupName = activeGroup.GroupName,
+            ModuleName = activeGroup.ModuleName,
             ProjectName = activeGroup.ProjectName,
             ProjectSummary = activeGroup.ProjectSummary ?? "",
             Members = members,
@@ -341,9 +350,16 @@ public class GroupsController : Controller
                 }
             }
 
-            if (input.Members.Count is < 2 or > 5)
+            if (input.Members.Count is < 1 or > 5)
             {
-                ModelState.AddModelError("", "A group must have between 2 and 5 students.");
+                ModelState.AddModelError("", "A group must have between 1 and 5 students.");
+            }
+
+            if (input.Members.Any(member =>
+    !ProjectRoles.AllowedRoles.Contains(member.Role)))
+            {
+                ModelState.AddModelError("",
+                    "Select a valid project role for each student.");
             }
 
             if (studentEditing && existingStudentIds.Any(id => !selectedStudents.ContainsKey(id)))
