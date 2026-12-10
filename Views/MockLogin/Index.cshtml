@@ -1,0 +1,58 @@
+﻿@model IReadOnlyList<EngageTrack.Models.User>
+
+@{
+    ViewData["Title"] = "Development Login";
+    var selectedRole = (string)ViewData["SelectedRole"]!;
+}
+
+<h1>Development Login</h1>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>Currently signed in as @User.Identity.Name.</p>
+}
+
+@if (TempData["MockLoginMessage"] is string message)
+{
+    <p role="alert">@message</p>
+}
+
+<form asp-controller="MockLogin" asp-action="Index" method="get">
+    <label for="role">Role</label>
+    <select id="role" name="role">
+        <option value="Student" selected="@(selectedRole == "Student")">
+            Student
+        </option>
+        <option value="Supervisor" selected="@(selectedRole == "Supervisor")">
+            Supervisor
+        </option>
+        <option value="ModuleLeader" selected="@(selectedRole == "ModuleLeader")">
+            Module leader
+        </option>
+    </select>
+    <button type="submit">Show accounts</button>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>There are no accounts for this role in the local database.</p>
+}
+else
+{
+    <form asp-controller="MockLogin" asp-action="Index" method="post">
+        <input type="hidden" name="role" value="@selectedRole" />
+
+        <label for="userId">Test account</label>
+        <select id="userId" name="userId" required>
+            <option value="">Choose an account</option>
+            @foreach (var account in Model)
+            {
+                <option value="@account.UserId">
+                    @account.UserName — ID @account.UserId
+                </option>
+            }
+        </select>
+
+        <button type="submit">Continue as this user</button>
+    </form>
+}

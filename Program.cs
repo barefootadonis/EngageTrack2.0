@@ -14,6 +14,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options=>options.UseMySql(_G
 
 builder.Services.AddScoped<EngageTrack.Services.CurrentStudent>();
 
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddAuthentication("EngageTrackDev").AddCookie("EngageTrackDev");
+}
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -29,6 +34,11 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseAuthentication();
+}
 
 app.UseAuthorization();
 
