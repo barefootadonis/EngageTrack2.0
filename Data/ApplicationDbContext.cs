@@ -283,5 +283,6 @@ namespace EngageTrack.Data
         public DbSet<GitHubSyncStatus> GitHubSyncStatuses { get; set; }
         public DbSet<JiraActivity> JiraActivities { get; set; }
         public DbSet<JiraSyncStatus> JiraSyncStatuses { get; set; }
+        public DbSet<InactivityFollowUp> InactivityFollowUps { get; set; }
     }
 }

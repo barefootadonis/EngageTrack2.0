@@ -1,4 +1,5 @@
 using EngageTrack.Data;
+using EngageTrack.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,7 @@ if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddAuthentication("EngageTrackDev").AddCookie("EngageTrackDev");
 }
+builder.Services.AddScoped<InactivityTriggerService>();
 
 var app = builder.Build();
 
