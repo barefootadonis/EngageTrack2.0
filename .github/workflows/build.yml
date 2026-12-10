@@ -1,0 +1,53 @@
+name: Build and Test
+
+on:
+  push:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: Build and run C# tests
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore EngageTrack.slnx
+
+      - name: Build the solution
+        run: dotnet build EngageTrack.slnx --configuration Release --no-restore
+
+      - name: Run C# tests
+        run: dotnet test EngageTrack.slnx --configuration Release --no-build
+
+  jest:
+    name: Run Jest tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Run Jest tests
+        run: npx jest --ci

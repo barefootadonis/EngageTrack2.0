@@ -1,4 +1,5 @@
 using EngageTrack.Data;
+using EngageTrack.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,7 +15,18 @@ builder.Services.AddDbContext<ApplicationDbContext>(options=>options.UseMySql(_G
 
 builder.Services.AddScoped<EngageTrack.Services.CurrentStudent>();
 
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddAuthentication("EngageTrackDev").AddCookie("EngageTrackDev");
+}
+builder.Services.AddScoped<InactivityTriggerService>();
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -24,6 +36,11 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseAuthentication();
+}
 
 app.UseAuthorization();
 
