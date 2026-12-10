@@ -1,5 +1,4 @@
-﻿
-using EngageTrack.Data;
+﻿using EngageTrack.Data;
 using EngageTrack.Slices.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

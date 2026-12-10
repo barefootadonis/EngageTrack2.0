@@ -55,7 +55,7 @@ jobs:
       Solution_Name: EngageTrack.slnx                         # Replace with your solution name, i.e. MyWpfApp.sln.
       Test_Project_Path: EngageTrack2.0.Tests/EngageTrack2.0.Tests.csproj                # Replace with the path to your test project, i.e. MyWpfApp.Tests\MyWpfApp.Tests.csproj.
       Wap_Project_Directory: .    # Replace with the Wap project directory relative to the solution, i.e. MyWpfApp.Package.
-      Wap_Project_Path: ./EngageTrack2.0.csproj                  # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
+      Wap_Project_Path: ./EngageTrack.csproj                  # Replace with the path to your Wap project, i.e. MyWpf.App.Package\MyWpfApp.Package.wapproj.
 
     steps:
     - name: Checkout
@@ -74,12 +74,9 @@ jobs:
       run: dotnet restore
 
     - name: Build
-      run: dotnet build --no-restore --configuration ${{matrix.configuration}}
+      run: dotnet build --no-restore --configuration Release
 
     - name: Test
-      run: dotnet test --no-build --configuration ${{matrix.configuration}}
+      run: dotnet test --no-build --configuration Release
 
    
-      with:
-        name: MSIX Package
-        path: ${{ env.Wap_Project_Directory }}\AppPackages

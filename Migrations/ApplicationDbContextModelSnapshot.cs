@@ -49,6 +49,10 @@ namespace EngageTrack.Migrations
                     b.Property<int>("MaxMembers")
                         .HasColumnType("int");
 
+                    b.Property<string>("ModuleName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("ProjectName")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -234,6 +238,35 @@ namespace EngageTrack.Migrations
                     b.HasIndex("GroupId");
 
                     b.ToTable("StudentProfiles");
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.InactivityFollowUp", b =>
+                {
+                    b.Property<int>("InactivityFollowUpId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("InactivityFollowUpId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDismissed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupervisorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("InactivityFollowUpId");
+
+                    b.ToTable("InactivityFollowUps");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>

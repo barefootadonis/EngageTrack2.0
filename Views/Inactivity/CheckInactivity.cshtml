@@ -1,0 +1,34 @@
+﻿@model EngageTrack.Services.InactivityResult
+
+@{
+    ViewData["Title"] = "Inactivity Check";
+}
+
+<div class="container mt-4">
+    <h2>Activity Status</h2>
+
+    @if (Model.IsInactive)
+    {
+        <div class="alert alert-warning">
+            <h4>Activity Reminder</h4>
+            <p>We haven't recorded activity from the following sources in the last 7 days:</p>
+
+            @if (Model.GitHubInactive)
+            {
+                <p>GitHub: No recent activity recorded.</p>
+            }
+
+            @if (Model.JiraInactive)
+            {
+                <p>Jira: No recent activity recorded.</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            Your GitHub and Jira activity have been recorded within the last 7 days
+        </div>
+    }
+</div>
+
