@@ -12,6 +12,11 @@
             Welcome,<br />
             @Model.StudentName
         </h1>
+        <nav class="dashboard-group-actions mt-3" aria-label="Student dashboard links">
+            <a asp-controller="JiraActivity" asp-action="Index">Jira Activity</a>
+            <a asp-controller="GitHubActivity" asp-action="Index">GitHub Activity</a>
+            <a asp-controller="MockNotifications" asp-action="Index">Notifications</a>
+        </nav>
         @if (TempData["GroupCreated"] is string message)
                 {
                     <p role="status">@message</p>
