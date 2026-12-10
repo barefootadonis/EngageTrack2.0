@@ -10,6 +10,7 @@
 
 <section class="group-card">
     <h1>Group Creation Form</h1>
+    <i>We use the selected students, project roles and supervisor to set up and manage your coursework group.</i>
 
     <form id="createGroupForm" class="group-form"
           asp-controller="Groups" asp-action="Create" method="post"
@@ -146,6 +147,7 @@
 
 
 @section Scripts {
+    <script src="~/js/group-members.js" asp-append-version="true"></script>
     <script>
 
         const form = document.getElementById("createGroupForm");
@@ -297,8 +299,7 @@
 
         function addStudent(student, existingRole = "") {
 
-            if (selectedStudents.has(student.id) ||
-                selectedStudents.size >= 5) {
+            if (!canAddGroupMember(selectedStudents, student.id)) {
 
                 return;
 
