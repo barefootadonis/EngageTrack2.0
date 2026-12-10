@@ -80,6 +80,3 @@ jobs:
       run: dotnet test --no-build --configuration ${{matrix.configuration}}
 
    
-      with:
-        name: MSIX Package
-        path: ${{ env.Wap_Project_Directory }}\AppPackages
