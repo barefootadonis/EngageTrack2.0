@@ -1,0 +1,40 @@
+﻿@model EngageTrack.Models.SupportRequestViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Request Support";
+}
+
+<h1>Request Support</h1>
+
+<form method="post" asp-controller="Support" asp-action="Create">
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="Category">Issue Type</label>
+
+        <select asp-for="Category">
+            <option value="">Select an issue type</option>
+            <option value="Technical">Technical</option>
+            <option value="Academic">Academic</option>
+            <option value="Project">Project</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <span asp-validation-for="Category"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description">Description</label>
+
+        <textarea asp-for="Description"
+                  rows="5"
+                  maxlength="2000"></textarea>
+
+        <span asp-validation-for="Description"></span>
+    </div>
+
+    <button type="submit">Submit Request</button>
+
+</form>

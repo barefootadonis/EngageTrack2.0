@@ -7,7 +7,50 @@
 <div class="container mt-4 notifications-page">
 
     <h2 class="mb-4">Notifications</h2>
+<h4>Support Request Notifications</h4>
 
+@if (!Model.SupportNotifications.Any())
+{
+    <p>You have no support notifications.</p>
+}
+else
+{
+    @foreach (var notification in Model.SupportNotifications)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <p>@notification.Message</p>
+
+                <p>
+                    @notification.CreatedAt.ToString("dd/MM/yyyy HH:mm") UTC
+                </p>
+
+                @if (!notification.IsRead)
+                {
+                    <form asp-controller="Notifications"
+                          asp-action="MarkAsRead"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="id"
+                               value="@notification.NotificationId" />
+
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Mark as Read
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <span>Read</span>
+                }
+            </div>
+        </div>
+    }
+}
+
+<hr />
     @if (TempData["NotificationMessage"] != null)
     {
         <div class="alert alert-info">

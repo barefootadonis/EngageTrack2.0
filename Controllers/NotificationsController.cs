@@ -32,7 +32,7 @@ namespace EngageTrack.Controllers
                 return Unauthorized();
             }
 
-            var userIdValue = User.FindFirst("EngageTrackUserId")?.Value;
+            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!int.TryParse(userIdValue, out int userId) || userId <= 0)
             {
@@ -50,6 +50,10 @@ namespace EngageTrack.Controllers
             }
 
             var model = new NotificationsViewModel();
+     model.SupportNotifications = await _context.Notifications
+    .Where(n => n.RecipientId == userId)
+    .OrderByDescending(n => n.CreatedAt)
+    .ToListAsync();
 
             if (role == "Student")
             {
@@ -175,7 +179,33 @@ namespace EngageTrack.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+            [HttpPost]
+            [ValidateAntiForgeryToken]
+            [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Student,Supervisor")]
+            public async Task<IActionResult> MarkAsRead(int id)
+{
+    var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+    if (!int.TryParse(userIdClaim, out int userId))
+    {
+        return Unauthorized();
+    }
+
+    var notification = await _context.Notifications
+        .FirstOrDefaultAsync(n =>
+            n.NotificationId == id &&
+            n.RecipientId == userId);
+
+    if (notification == null)
+    {
+        return NotFound();
+    }
+
+    notification.IsRead = true;
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction(nameof(Index));
+}
         private int? GetSupervisorId()
         {
             if (User.Identity?.IsAuthenticated != true ||
@@ -184,7 +214,7 @@ namespace EngageTrack.Controllers
                 return null;
             }
 
-            var value = User.FindFirst("EngageTrackUserId")?.Value;
+            var value = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             return int.TryParse(value, out int supervisorId) &&
                    supervisorId > 0
@@ -195,6 +225,8 @@ namespace EngageTrack.Controllers
 
     public class NotificationsViewModel
     {
+        public List<Notification> SupportNotifications { get; set; }
+     =  new List<Notification>();
         public bool IsSupervisor { get; set; }
 
         public InactivityResult StudentResult { get; set; }

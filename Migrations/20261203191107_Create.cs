@@ -10,13 +10,7 @@ namespace EngageTrack.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<int>(
-                name: "MaxMembers",
-                table: "Groups",
-                type: "int",
-                nullable: false,
-                defaultValue: 0);
-
+          
             migrationBuilder.UpdateData(
                 table: "Groups",
                 keyColumn: "GroupId",
@@ -35,9 +29,6 @@ namespace EngageTrack.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "MaxMembers",
-                table: "Groups");
-        }
+                   }
     }
 }

@@ -15,7 +15,38 @@ namespace EngageTrack.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<UserAuthentication>()
+    .HasOne(a => a.User)
+    .WithOne()
+    .HasForeignKey<UserAuthentication>(a => a.UserId)
+    .OnDelete(DeleteBehavior.Cascade);
 
+            builder.Entity<SupportRequest>()
+                .HasKey(s => s.RequestId);
+
+            builder.Entity<SupportRequest>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<SupportRequest>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(s => s.SupervisorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Notification>()
+                .HasOne<SupportRequest>()
+                .WithMany()
+                .HasForeignKey(n => n.RequestId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Notification>()
+                .HasOne<User>()
+                .WithMany()
+                .HasForeignKey(n => n.RecipientId)
+                .OnDelete(DeleteBehavior.Restrict);
             builder.Entity<GroupMembership>()
                 .HasKey(membership => new
                 {
@@ -267,7 +298,7 @@ namespace EngageTrack.Data
         // DATABASE TABLES
         // ==========================
 
-        public DbSet<User> Users { get; set; }
+         public DbSet<User> Users { get; set; }
 
         public DbSet<Group> Groups { get; set; }
 
@@ -280,8 +311,17 @@ namespace EngageTrack.Data
         public DbSet<Timeline> Timelines { get; set; }
 
         public DbSet<GitHubActivity> GitHubActivities { get; set; }
+
+        public DbSet<UserAuthentication> UserAuthentications { get; set; }
+
+        public DbSet<SupportRequest> SupportRequests { get; set; }
+
+        public DbSet<Notification> Notifications { get; set; }
+
         public DbSet<GitHubSyncStatus> GitHubSyncStatuses { get; set; }
+
         public DbSet<JiraActivity> JiraActivities { get; set; }
+
         public DbSet<JiraSyncStatus> JiraSyncStatuses { get; set; }
         public DbSet<InactivityFollowUp> InactivityFollowUps { get; set; }
     }
