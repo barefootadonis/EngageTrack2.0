@@ -80,7 +80,18 @@
                     </section>
 
                     <div class="dashboard-group-actions">
-                        <button type="button" disabled>Group Engagement Activity</button>
+                        <a asp-controller="GroupEngagement"
+                           asp-action="Students"
+                           class="btn btn-outline-secondary">
+                            Group Engagement Activity
+                        </a>
+
+                        <a asp-controller="Notifications"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Notifications
+                        </a>
+
                         <button type="button" disabled>Deactivate Group</button>
 
                         <a asp-controller="Groups" asp-action="Edit"

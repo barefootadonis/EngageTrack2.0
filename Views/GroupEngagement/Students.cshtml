@@ -1,5 +1,46 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<EngageTrack.Controllers.GroupStudentViewModel>
+
 @{
+    ViewData["Title"] = "Group Engagement";
 }
+
+<div class="container mt-4">
+    <h2>Group Engagement</h2>
+
+    <p>View the GitHub and Jira activity of students in your group.</p>
+
+    @if (Model.Any())
+    {
+        @foreach (var student in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5 class="card-title">@student.StudentName</h5>
+
+                    <p>
+                        <strong>Group:</strong> @student.GroupName
+                    </p>
+
+                    <p>
+                        <strong>Project:</strong> @student.ProjectName
+                    </p>
+
+                    <a asp-controller="GroupEngagement"
+                       asp-action="StudentActivity"
+                       asp-route-studentId="@student.StudentId"
+                       class="btn btn-primary">
+                        View Student Activity
+                    </a>
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No students were found in your assigned active groups.
+        </div>
+    }
+</div>
