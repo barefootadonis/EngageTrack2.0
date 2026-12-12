@@ -18,37 +18,17 @@ namespace EngageTrack.Controllers
         {
             var groups = await _context.Groups
                 .Include(g => g.Supervisor)
-                .Include(g => g.Members)
+                //.Include(g => g.Members)
                 .ToListAsync();
 
             return View(groups);
         }
 
-        //public async Task<IActionResult> Dashboard()
-        //{
-        //    //var groups = await _context.Groups
-        //    //    .Include(g => g.Supervisor)
-        //    //    .Include(g => g.Members)
-        //    //    .ToListAsync();
-        //    //var model = new View_MLDashboard
-        //    //{
-        //    //    Groups = groups,
-        //    //    TotalGroups = groups.Count,
-        //    //    GroupsIsActive = groups.Count(g => !g.GroupIsActive),
-        //    //    GroupsIsInactive = groups.Count(g => !g.GroupIsActive),
-        //    //    GroupsWithCRFs = groups.Count(g => !g.GroupChangeRequest)
-        //    //};
-
-        //    //return View(model);
-
-        //    return RedirectToAction(nameof(Index));
-        //}
-
         public async Task<IActionResult> GroupOverview(int id)
         {
             var group = await _context.Groups
                 .Include(g => g.Supervisor)
-                .Include(g => g.Members)
+                //.Include(g => g.Members)
                 .FirstOrDefaultAsync(g => g.GroupId == id);
 
             if (group == null)
@@ -56,7 +36,31 @@ namespace EngageTrack.Controllers
                 return NotFound();
             }
 
-            return View(group);
+            var members = await (
+            from membership in _context.GroupMemberships
+            join user in _context.Users on membership.StudentId equals user.UserId
+            join profile in _context.StudentProfiles on user.UserId equals profile.UserId into profiles
+            from profile in profiles.DefaultIfEmpty()
+            where membership.GroupId == id
+            orderby user.UserName
+            select new GroupMemberViewModel
+            {
+                StudentId = user.UserId,
+                UserName = user.UserName,
+                UserEmail = user.UserEmail,
+                StudentJob = membership.StudentJob ?? "",
+                Skills = profile != null ? profile.Skills : "",
+                PhoneNumber = profile != null ? profile.PhoneNumber : "",
+                HasProfile = profile != null 
+            }
+        ).ToListAsync();
+
+            ViewBag.GroupMembers = members;
+            return View(new GroupOverview
+            {
+                Group = group,
+                Members = members
+            });
         }
     }
 }
