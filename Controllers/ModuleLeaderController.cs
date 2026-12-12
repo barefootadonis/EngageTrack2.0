@@ -1,4 +1,5 @@
 using EngageTrack.Data;
+using EngageTrack.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,11 +14,11 @@ namespace EngageTrack.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Dashboard()
+        public async Task<IActionResult> Index()
         {
             var groups = await _context.Groups
                 .Include(g => g.Supervisor)
-                .Include(g => g.Members)
+                //.Include(g => g.Members)
                 .ToListAsync();
 
             return View(groups);
@@ -27,7 +28,7 @@ namespace EngageTrack.Controllers
         {
             var group = await _context.Groups
                 .Include(g => g.Supervisor)
-                .Include(g => g.Members)
+                //.Include(g => g.Members)
                 .FirstOrDefaultAsync(g => g.GroupId == id);
 
             if (group == null)
@@ -35,7 +36,31 @@ namespace EngageTrack.Controllers
                 return NotFound();
             }
 
-            return View(group);
+            var members = await (
+            from membership in _context.GroupMemberships
+            join user in _context.Users on membership.StudentId equals user.UserId
+            join profile in _context.StudentProfiles on user.UserId equals profile.UserId into profiles
+            from profile in profiles.DefaultIfEmpty()
+            where membership.GroupId == id
+            orderby user.UserName
+            select new GroupMemberViewModel
+            {
+                StudentId = user.UserId,
+                UserName = user.UserName,
+                UserEmail = user.UserEmail,
+                StudentJob = membership.StudentJob ?? "",
+                Skills = profile != null ? profile.Skills : "",
+                PhoneNumber = profile != null ? profile.PhoneNumber : "",
+                HasProfile = profile != null 
+            }
+        ).ToListAsync();
+
+            ViewBag.GroupMembers = members;
+            return View(new GroupOverview
+            {
+                Group = group,
+                Members = members
+            });
         }
     }
 }

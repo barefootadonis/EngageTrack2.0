@@ -34,6 +34,8 @@ public class GroupPreviewMember
     public string Role { get; set; } = "";
 
     public string Email { get; set; } = "";
+
+    public string Skills { get; set; } = ""; 
 }
 
 public class GroupPreviewTimelineItem
