@@ -1,5 +1,108 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model EngageTrack.Controllers.StudentEngagementViewModel
+
 @{
+    ViewData["Title"] = "Student Activity";
 }
+
+<div class="container mt-4">
+
+    <a asp-controller="GroupEngagement"
+       asp-action="Students"
+       class="btn btn-secondary mb-3">
+        Back to Students
+    </a>
+
+    <h2>@Model.StudentName</h2>
+
+    <p>
+        <strong>Group:</strong> @Model.GroupName
+    </p>
+
+    <hr />
+
+    <h3>GitHub Activity</h3>
+
+    @if (Model.GitHubActivities.Any())
+    {
+        @foreach (var activity in Model.GitHubActivities)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5>@activity.Title</h5>
+
+                    <p>
+                        <strong>Activity:</strong>
+                        @activity.ActivityType
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        @activity.OccurredAt.ToString("dd MMM yyyy HH:mm")
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(activity.Url))
+                    {
+                        <a href="@activity.Url"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on GitHub
+                        </a>
+                    }
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No GitHub activity recorded for this student.</p>
+    }
+
+    <hr />
+
+    <h3>Jira Activity</h3>
+
+    @if (Model.JiraActivities.Any())
+    {
+        @foreach (var activity in Model.JiraActivities)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5>@activity.Title</h5>
+
+                    <p>
+                        <strong>Task:</strong>
+                        @activity.TaskKey
+                    </p>
+
+                    <p>
+                        <strong>Activity:</strong>
+                        @activity.ActivityType
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        @activity.OccurredAt.ToString("dd MMM yyyy HH:mm")
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(activity.Url))
+                    {
+                        <a href="@activity.Url"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on Jira
+                        </a>
+                    }
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No Jira activity recorded for this student.</p>
+    }
+
+</div>

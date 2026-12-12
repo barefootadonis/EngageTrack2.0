@@ -2,9 +2,19 @@
 
 @{
     ViewData["Title"] = "Jira Activity";
+    ViewData["FullWidth"] = true;
 }
 
 <div class="jira-activity">
+
+    <div class="jira-page-navigation">
+        <a asp-controller="Students"
+           asp-action="Index"
+           class="jira-back-button">
+            ← Back to Student Dashboard
+        </a>
+    </div>
+
     <div class="jira-header">
         <h2>Jira Activity</h2>
         <p>Keep track of your assigned and completed tasks.</p>
@@ -70,7 +80,9 @@
 
                     @if (!string.IsNullOrEmpty(activity.Url))
                     {
-                        <a href="@activity.Url" target="_blank">View Task</a>
+                        <a href="@activity.Url" target="_blank" rel="noopener noreferrer">
+                            View Task
+                        </a>
                     }
                 </div>
             }
@@ -80,5 +92,5 @@
             <p>No Jira activity has been recorded yet.</p>
         }
     </div>
-</div>
 
+</div>

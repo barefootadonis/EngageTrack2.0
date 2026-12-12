@@ -2,9 +2,18 @@
 
 @{
     ViewData["Title"] = "Notifications";
+    ViewData["FullWidth"] = true;
 }
 
-<div class="container mt-4 notifications-page">
+<div class="notifications-page">
+
+    <div class="notifications-navigation">
+        <button type="button"
+                class="notifications-back-button"
+                onclick="window.history.back()">
+            ← Back
+        </button>
+    </div>
 
     <h2 class="mb-4">Notifications</h2>
 
