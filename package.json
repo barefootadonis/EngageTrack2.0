@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/barefootadonis/EngageTrack2.0#readme",
   "devDependencies": {
+    "eslint": "^10.17.0",
     "jest": "^30.5.2"
   }
 }

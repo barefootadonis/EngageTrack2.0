@@ -1,4 +1,8 @@
 <Solution>
+  <Project Path="../UnitTesting/UnitTesting.ApiService/UnitTesting.ApiService.csproj" />
+  <Project Path="../UnitTesting/UnitTesting.AppHost/UnitTesting.AppHost.csproj" Id="4842d62a-ddb1-4c61-b6ac-5ced7f56af05" />
+  <Project Path="../UnitTesting/UnitTesting.ServiceDefaults/UnitTesting.ServiceDefaults.csproj" />
+  <Project Path="../UnitTesting/UnitTesting.Web/UnitTesting.Web.csproj" />
   <Project Path="EngageTrack.csproj" />
   <Project Path="EngageTrack2.0.Tests/EngageTrack2.0.Tests.csproj" />
 </Solution>
