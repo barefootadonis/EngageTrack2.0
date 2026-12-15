@@ -947,3 +947,12 @@ img {
                     border-color: #8052b5;
                 }
         }
+
+.group-card.request-page a {
+    color: #3e1c66;
+    text-decoration: underline;
+}
+
+    .group-card.request-page a:hover {
+        color: #281042;
+    }

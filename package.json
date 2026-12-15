@@ -19,6 +19,8 @@
   },
   "homepage": "https://github.com/barefootadonis/EngageTrack2.0#readme",
   "devDependencies": {
-    "jest": "^30.5.2"
+    "@playwright/test": "^1.66.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2"
   }
 }
