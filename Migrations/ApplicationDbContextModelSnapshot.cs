@@ -97,6 +97,146 @@ namespace EngageTrack.Migrations
                             ProjectName = "Accessible Campus Map",
                             ProjectSummary = "Creating an accessible map of campus facilities and routes.",
                             SupervisorId = 2002
+                        },
+                        new
+                        {
+                            GroupId = 4003,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Smart Schedule",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "University Timetable Optimiser",
+                            ProjectSummary = "Build an application that creates conflict-free study schedules.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4004,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Wellbeing Dashboard",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Student Wellbeing Insights",
+                            ProjectSummary = "Create a dashboard for anonymous wellbeing trends.",
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            GroupId = 4005,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 12, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Library Pulse",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Library Capacity Monitor",
+                            ProjectSummary = "Monitor and predict library space availability.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4006,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Travel Smart",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Green Commute Planner",
+                            ProjectSummary = "Recommend low-emission routes and transport options.",
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            GroupId = 4007,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Code Mentors",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Peer Programming Network",
+                            ProjectSummary = "Match students with peers for programming support.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4008,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Event Horizon",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Campus Events Platform",
+                            ProjectSummary = "Help students discover and organise campus events.",
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            GroupId = 4009,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 2, 25, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Resource Reuse",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Student Materials Exchange",
+                            ProjectSummary = "Enable students to share and reuse course materials.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4010,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 3, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Security Sentinel",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Campus Cyber Awareness",
+                            ProjectSummary = "Deliver personalised security awareness exercises.",
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            GroupId = 4011,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 3, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Food Forward",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Campus Food Redistribution",
+                            ProjectSummary = "Connect food providers with students who need support.",
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            GroupId = 4012,
+                            CurrentMembers = 4,
+                            DateCreated = new DateTime(2026, 3, 8, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupChangeRequest = false,
+                            GroupIsActive = true,
+                            GroupName = "Data Bridge",
+                            MaxMembers = 5,
+                            ModuleName = "Advanced Software Engineering",
+                            ProjectName = "Open Research Discovery",
+                            ProjectSummary = "Create a searchable interface for public student research.",
+                            SupervisorId = 2002
                         });
                 });
 
@@ -190,7 +330,276 @@ namespace EngageTrack.Migrations
                             GroupId = 4002,
                             StudentId = 1006,
                             StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4003,
+                            StudentId = 1012,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4003,
+                            StudentId = 1013,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4003,
+                            StudentId = 1014,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4003,
+                            StudentId = 1015,
+                            StudentJob = "Designer"
+                        },
+                        new
+                        {
+                            GroupId = 4004,
+                            StudentId = 1016,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4004,
+                            StudentId = 1017,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4004,
+                            StudentId = 1018,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4004,
+                            StudentId = 1019,
+                            StudentJob = "Tester"
+                        },
+                        new
+                        {
+                            GroupId = 4005,
+                            StudentId = 1020,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4005,
+                            StudentId = 1021,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4005,
+                            StudentId = 1022,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4005,
+                            StudentId = 1023,
+                            StudentJob = "Designer"
+                        },
+                        new
+                        {
+                            GroupId = 4006,
+                            StudentId = 1024,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4006,
+                            StudentId = 1025,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4006,
+                            StudentId = 1026,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4006,
+                            StudentId = 1027,
+                            StudentJob = "Tester"
+                        },
+                        new
+                        {
+                            GroupId = 4007,
+                            StudentId = 1028,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4007,
+                            StudentId = 1029,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4007,
+                            StudentId = 1030,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4007,
+                            StudentId = 1031,
+                            StudentJob = "Designer"
+                        },
+                        new
+                        {
+                            GroupId = 4008,
+                            StudentId = 1032,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4008,
+                            StudentId = 1033,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4008,
+                            StudentId = 1034,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4008,
+                            StudentId = 1035,
+                            StudentJob = "Tester"
+                        },
+                        new
+                        {
+                            GroupId = 4009,
+                            StudentId = 1036,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4009,
+                            StudentId = 1037,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4009,
+                            StudentId = 1038,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4009,
+                            StudentId = 1039,
+                            StudentJob = "Designer"
+                        },
+                        new
+                        {
+                            GroupId = 4010,
+                            StudentId = 1040,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4010,
+                            StudentId = 1041,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4010,
+                            StudentId = 1042,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4010,
+                            StudentId = 1043,
+                            StudentJob = "Tester"
+                        },
+                        new
+                        {
+                            GroupId = 4011,
+                            StudentId = 1044,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4011,
+                            StudentId = 1045,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4011,
+                            StudentId = 1046,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4011,
+                            StudentId = 1047,
+                            StudentJob = "Designer"
+                        },
+                        new
+                        {
+                            GroupId = 4012,
+                            StudentId = 1048,
+                            StudentJob = "Product Owner"
+                        },
+                        new
+                        {
+                            GroupId = 4012,
+                            StudentId = 1049,
+                            StudentJob = "Scrum master"
+                        },
+                        new
+                        {
+                            GroupId = 4012,
+                            StudentId = 1050,
+                            StudentJob = "developer"
+                        },
+                        new
+                        {
+                            GroupId = 4012,
+                            StudentId = 1051,
+                            StudentJob = "Tester"
                         });
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.InactivityFollowUp", b =>
+                {
+                    b.Property<int>("InactivityFollowUpId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("InactivityFollowUpId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDismissed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupervisorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("InactivityFollowUpId");
+
+                    b.ToTable("InactivityFollowUps");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.StudentProfile", b =>
@@ -238,35 +647,6 @@ namespace EngageTrack.Migrations
                     b.HasIndex("GroupId");
 
                     b.ToTable("StudentProfiles");
-                });
-
-            modelBuilder.Entity("EngageTrack.Models.InactivityFollowUp", b =>
-                {
-                    b.Property<int>("InactivityFollowUpId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("InactivityFollowUpId"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<bool>("IsDismissed")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("Note")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("SupervisorId")
-                        .HasColumnType("int");
-
-                    b.HasKey("InactivityFollowUpId");
-
-                    b.ToTable("InactivityFollowUps");
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
@@ -394,6 +774,286 @@ namespace EngageTrack.Migrations
                             UserId = 1011,
                             UserEmail = "noah.clarke.student@mail.shu.ac.uk",
                             UserName = "Noah Clarke",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1012,
+                            UserEmail = "lucas.bennett.student@mail.shu.ac.uk",
+                            UserName = "Lucas Bennett",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1013,
+                            UserEmail = "sofia.reynolds.student@mail.shu.ac.uk",
+                            UserName = "Sofia Reynolds",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1014,
+                            UserEmail = "ethan.cooper.student@mail.shu.ac.uk",
+                            UserName = "Ethan Cooper",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1015,
+                            UserEmail = "maya.robinson.student@mail.shu.ac.uk",
+                            UserName = "Maya Robinson",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1016,
+                            UserEmail = "daniel.kim.student@mail.shu.ac.uk",
+                            UserName = "Daniel Kim",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1017,
+                            UserEmail = "grace.turner.student@mail.shu.ac.uk",
+                            UserName = "Grace Turner",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1018,
+                            UserEmail = "henry.wallace.student@mail.shu.ac.uk",
+                            UserName = "Henry Wallace",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1019,
+                            UserEmail = "isla.mitchell.student@mail.shu.ac.uk",
+                            UserName = "Isla Mitchell",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1020,
+                            UserEmail = "jack.morgan.student@mail.shu.ac.uk",
+                            UserName = "Jack Morgan",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1021,
+                            UserEmail = "layla.foster.student@mail.shu.ac.uk",
+                            UserName = "Layla Foster",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1022,
+                            UserEmail = "oscar.brooks.student@mail.shu.ac.uk",
+                            UserName = "Oscar Brooks",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1023,
+                            UserEmail = "ruby.hughes.student@mail.shu.ac.uk",
+                            UserName = "Ruby Hughes",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1024,
+                            UserEmail = "leo.sanders.student@mail.shu.ac.uk",
+                            UserName = "Leo Sanders",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1025,
+                            UserEmail = "eva.collins.student@mail.shu.ac.uk",
+                            UserName = "Eva Collins",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1026,
+                            UserEmail = "ben.richardson.student@mail.shu.ac.uk",
+                            UserName = "Ben Richardson",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1027,
+                            UserEmail = "hannah.price.student@mail.shu.ac.uk",
+                            UserName = "Hannah Price",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1028,
+                            UserEmail = "adam.bailey.student@mail.shu.ac.uk",
+                            UserName = "Adam Bailey",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1029,
+                            UserEmail = "freya.cox.student@mail.shu.ac.uk",
+                            UserName = "Freya Cox",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1030,
+                            UserEmail = "ryan.ward.student@mail.shu.ac.uk",
+                            UserName = "Ryan Ward",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1031,
+                            UserEmail = "chloe.gray.student@mail.shu.ac.uk",
+                            UserName = "Chloe Gray",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1032,
+                            UserEmail = "mohammed.ali.student@mail.shu.ac.uk",
+                            UserName = "Mohammed Ali",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1033,
+                            UserEmail = "lily.scott.student@mail.shu.ac.uk",
+                            UserName = "Lily Scott",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1034,
+                            UserEmail = "thomas.green.student@mail.shu.ac.uk",
+                            UserName = "Thomas Green",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1035,
+                            UserEmail = "zoe.baker.student@mail.shu.ac.uk",
+                            UserName = "Zoe Baker",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1036,
+                            UserEmail = "nathan.hill.student@mail.shu.ac.uk",
+                            UserName = "Nathan Hill",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1037,
+                            UserEmail = "emily.adams.student@mail.shu.ac.uk",
+                            UserName = "Emily Adams",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1038,
+                            UserEmail = "jacob.carter.student@mail.shu.ac.uk",
+                            UserName = "Jacob Carter",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1039,
+                            UserEmail = "naomi.perry.student@mail.shu.ac.uk",
+                            UserName = "Naomi Perry",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1040,
+                            UserEmail = "sam.taylor.student@mail.shu.ac.uk",
+                            UserName = "Sam Taylor",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1041,
+                            UserEmail = "ella.russell.student@mail.shu.ac.uk",
+                            UserName = "Ella Russell",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1042,
+                            UserEmail = "callum.lewis.student@mail.shu.ac.uk",
+                            UserName = "Callum Lewis",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1043,
+                            UserEmail = "millie.edwards.student@mail.shu.ac.uk",
+                            UserName = "Millie Edwards",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1044,
+                            UserEmail = "george.watson.student@mail.shu.ac.uk",
+                            UserName = "George Watson",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1045,
+                            UserEmail = "poppy.wood.student@mail.shu.ac.uk",
+                            UserName = "Poppy Wood",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1046,
+                            UserEmail = "finn.roberts.student@mail.shu.ac.uk",
+                            UserName = "Finn Roberts",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1047,
+                            UserEmail = "daisy.hall.student@mail.shu.ac.uk",
+                            UserName = "Daisy Hall",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1048,
+                            UserEmail = "archie.wright.student@mail.shu.ac.uk",
+                            UserName = "Archie Wright",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1049,
+                            UserEmail = "matilda.moore.student@mail.shu.ac.uk",
+                            UserName = "Matilda Moore",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1050,
+                            UserEmail = "william.evans.student@mail.shu.ac.uk",
+                            UserName = "William Evans",
+                            UserRole = "Student"
+                        },
+                        new
+                        {
+                            UserId = 1051,
+                            UserEmail = "alice.king.student@mail.shu.ac.uk",
+                            UserName = "Alice King",
                             UserRole = "Student"
                         },
                         new
@@ -548,7 +1208,7 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
-               {
+                {
                     b.HasOne("EngageTrack.Models.User", "Supervisor")
                         .WithMany()
                         .HasForeignKey("SupervisorId");
@@ -578,7 +1238,7 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.GroupMembership", b =>
-               {
+                {
                     b.HasOne("EngageTrack.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
@@ -597,7 +1257,7 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.StudentProfile", b =>
-               {
+                {
                     b.HasOne("EngageTrack.Models.Group", "Group")
                         .WithMany("Members")
                         .HasForeignKey("GroupId")
@@ -607,7 +1267,7 @@ namespace EngageTrack.Migrations
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Timeline", b =>
-               {
+                {
                     b.HasOne("EngageTrack.Models.Group", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
@@ -637,6 +1297,11 @@ namespace EngageTrack.Migrations
                         .IsRequired();
 
                     b.Navigation("Author");
+                });
+
+            modelBuilder.Entity("EngageTrack.Models.Group", b =>
+                {
+                    b.Navigation("Members");
                 });
             modelBuilder.Entity("EngageTrack.Models.Notification", b =>
                 {
