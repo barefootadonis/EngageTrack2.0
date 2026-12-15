@@ -64,9 +64,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+var defaultController = app.Environment.IsDevelopment()
+    ? "MockLogin"
+    : "Home";
+
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: $"{{controller={defaultController}}}/{{action=Index}}/{{id?}}")
     .WithStaticAssets();
 
 app.Run();
