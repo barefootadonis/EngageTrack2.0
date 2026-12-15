@@ -4,12 +4,12 @@ using EngageTrack.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.AspNetCore.Authentication.Cookies;
 public class MockLoginController(
     ApplicationDbContext db,
     IWebHostEnvironment environment) : Controller
 {
-    private const string Scheme = "EngageTrackDev";
+    private const string Scheme = CookieAuthenticationDefaults.AuthenticationScheme;
 
     [HttpGet]
     public async Task<IActionResult> Index(string role = "Student")
@@ -76,10 +76,7 @@ public class MockLoginController(
 
         if (account.UserRole == "Supervisor")
         {
-            if (account.UserRole == "Supervisor")
-            {
-                return RedirectToAction("Index", "Supervisor");
-            }
+            return RedirectToAction("Index", "Supervisor");
         }
 
         return RedirectToAction("Dashboard", "ModuleLeader");
