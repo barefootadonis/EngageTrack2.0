@@ -79,7 +79,7 @@ public class MockLoginController(
             return RedirectToAction("Index", "Supervisor");
         }
 
-        return RedirectToAction("Dashboard", "ModuleLeader");
+        return RedirectToAction(nameof(EngageTrack.Controllers.ModuleLeaderController.Index), "ModuleLeader");
     }
 
     private static bool IsTestRole(string role) =>
