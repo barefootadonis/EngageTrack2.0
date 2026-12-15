@@ -1,55 +1,77 @@
-﻿@model Group
+﻿@model EngageTrack.Models.GroupOverview
+@using EngageTrack.Models
 
 @{
     ViewData["Title"] = "Group Overview";
+    ViewData["FullWidth"] = true;
+    var groupMembers = ViewBag.GroupMembers as List<EngageTrack.Models.GroupMemberViewModel>;
 }
 
-<h2>@ViewData["Title"]</h2>
+<section class="student-dashboard">
+    <div class="student-dashboard-panel">
+
+<h2>@Model.Group.GroupName</h2>
 
 <div class="card">
     <div class="card-header">
-        <h4>@Model.GroupName</h4>
+        <h4>@Model.Group.GroupName</h4>
         </div>
     <div class="card-body">
         <dl class="row">
             <dt class="col-sm-3">Group ID</dt>
-            <dd class="col-sm-9">@Model.GroupId</dd>
+            <dd class="col-sm-9">@Model.Group.GroupId</dd>
             <dt class="col-sm-3">Supervisor</dt>
-            <dd class="col-sm-9">@Model.SupervisorName</dd>
+            <dd class="col-sm-9">@Model.Group.SupervisorName</dd>
             <dt class="col-sm-3">Current Members</dt>
-            <dd class="col-sm-9">@Model.CurrentMembers</dd>
+            <dd class="col-sm-9">@Model.Group.CurrentMembers</dd>
             <dt class="col-sm-3">Max Members</dt>
-            <dd class="col-sm-9">@Model.MaxMembers</dd>
+            <dd class="col-sm-9">@Model.Group.MaxMembers</dd>
             <dt class="col-sm-3">Change Requests</dt>
-            <dd class="col-sm-9">@((Model.GroupChangeRequest) ? "Yes" : "No")</dd>
+            <dd class="col-sm-9">@((Model.Group.GroupChangeRequest) ? "Yes" : "No")</dd>
             <dt class="col-sm-3">Activity Status</dt>
-            <dd class="col-sm-9">@((Model.GroupIsActive) ? "Active" : "No Activity")</dd>
+            <dd class="col-sm-9">@((Model.Group.GroupIsActive) ? "Active" : "No Activity")</dd>
         </dl>
     </div>
 </div>
 
 <br />
 <h4>Group Members</h4>
+<p>Members loading: @Model.Members.Count</p>
+<p>Navigation Members: @ViewBag.MemberCount</p>
 <table class="table table-striped">
     <thead>
         <tr>
+            <th>ID</th>
             <th>Student Name</th>
             <th>Email</th>
+            <th>Role</th>
             <th>Skills</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var member in Model.Members)
+        @foreach (var member in groupMembers)
         {
             <tr>
-                <td>@member.FirstName</td>
-                <td>@member.Email</td>
-                <td>@member.Skills</td>
+                <td>@member.StudentId</td>
+                <td>@member.UserName</td>
+                <td>@member.UserEmail</td>
+                <td>@member.StudentJob</td>
+                        <td>@if (member.HasProfile)
+                            {
+                                @member.Skills
+                            }
+                            else
+                            {
+                                <span class="text-muted">Profile not completed</span>
+                            }
+                        </td>   
             </tr>
         }
     </tbody>
 </table>
 
-<a asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+<a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+</section>
 
 
