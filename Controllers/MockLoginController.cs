@@ -76,20 +76,10 @@ public class MockLoginController(
 
         if (account.UserRole == "Supervisor")
         {
-            // Change this block to redirect to supervisor dashboard instead of the first active group
-            var groupId = await db.Groups.AsNoTracking()
-                .Where(group => group.SupervisorId == account.UserId && group.GroupIsActive)
-                .OrderBy(group => group.GroupId)
-                .Select(group => (int?)group.GroupId)
-                .FirstOrDefaultAsync();
-
-            if (groupId is null)
+            if (account.UserRole == "Supervisor")
             {
-                TempData["MockLoginMessage"] = "This supervisor has no active groups.";
-                return RedirectToAction(nameof(Index), new { role = "Supervisor" });
+                return RedirectToAction("Index", "Supervisor");
             }
-
-            return RedirectToAction("Details", "Groups", new { id = groupId.Value });
         }
 
         return RedirectToAction("Dashboard", "ModuleLeader");
