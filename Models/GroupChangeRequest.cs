@@ -3,6 +3,8 @@ namespace EngageTrack.Models
 {
     public class GroupChangeRequest
     {
+        public const string PendingStatus = "Pending";
+
         [Key]
         public int RequestId { get; set; }
 
@@ -16,7 +18,7 @@ namespace EngageTrack.Models
         public string Reason { get; set; } = string.Empty;
 
         [Required]
-        public string Status { get; set; } = "Pending";
+        public string Status { get; set; } = PendingStatus;
 
         public DateTime DateSubmitted { get; set; } = DateTime.UtcNow;
 
