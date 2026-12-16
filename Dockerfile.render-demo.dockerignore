@@ -1,0 +1,14 @@
+.git
+.vs
+**/bin
+**/obj
+**/node_modules
+**/.env
+**/.env.*
+**/secrets.json
+**/*.sql
+**/*.pem
+**/*.pfx
+playwright-report
+playwright-final-report
+test-results
