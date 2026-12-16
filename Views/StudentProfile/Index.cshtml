@@ -60,10 +60,13 @@
             </div>
         </div>
     </div>
-        <div class="dashboard-group-actions"> 
-            <a asp-controller="StudentProfile" asp-action="EditProfile" asp-route-id="@user.UserId">
-                Edit Profile
-            </a>
-        </div>
+        @if (ViewBag.CanEdit is true)
+        {
+            <div class="dashboard-group-actions">
+                <a asp-controller="StudentProfile" asp-action="EditProfile">
+                    Edit Profile
+                </a>
+            </div>
+        }
 </div>
 </section>

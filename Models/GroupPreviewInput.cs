@@ -28,6 +28,7 @@ public class GroupPreviewInput
 
 public class GroupPreviewMember
 {
+    public int StudentId { get; set; }
     public string Name { get; set; } = "";
 
     [Required]
