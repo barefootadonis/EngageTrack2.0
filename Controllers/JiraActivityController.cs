@@ -2,32 +2,44 @@
 using System.Linq;
 using System.Threading.Tasks;
 using EngageTrack.Data;
+using EngageTrack.Services;
 using EngageTrack.Slices.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EngageTrack.Slices.Controllers
 {
+    [Authorize(Roles = "Student")]
     public class JiraActivityController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private const int DemoUserId = 1001;
+        private readonly CurrentStudent _currentStudent;
 
-        public JiraActivityController(ApplicationDbContext context)
+        public JiraActivityController(
+            ApplicationDbContext context,
+            CurrentStudent currentStudent)
         {
             _context = context;
+            _currentStudent = currentStudent;
         }
 
         public async Task<IActionResult> Index()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var activities = await _context.JiraActivities
-                .Where(a => a.UserId == DemoUserId)
+                .Where(a => a.UserId == studentId.Value)
                 .Include(a => a.Author)
                 .OrderByDescending(a => a.OccurredAt)
                 .ToListAsync();
 
             var syncStatus = await _context.JiraSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             var viewModel = new JiraActivityViewModel
             {
@@ -45,14 +57,20 @@ namespace EngageTrack.Slices.Controllers
         [HttpPost]
         public async Task<IActionResult> Connect()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.JiraSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status == null)
             {
                 status = new JiraSyncStatus
                 {
-                    UserId = DemoUserId
+                    UserId = studentId.Value
                 };
 
                 _context.JiraSyncStatuses.Add(status);
@@ -69,8 +87,14 @@ namespace EngageTrack.Slices.Controllers
         [HttpPost]
         public async Task<IActionResult> Synchronise()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.JiraSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status == null || !status.IsConnected)
             {
@@ -96,8 +120,14 @@ namespace EngageTrack.Slices.Controllers
         [HttpPost]
         public async Task<IActionResult> Disconnect()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.JiraSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status != null)
             {
@@ -109,8 +139,14 @@ namespace EngageTrack.Slices.Controllers
         }
         public async Task<IActionResult> SyncStatus()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var syncStatus = await _context.JiraSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             var viewModel = new JiraActivityViewModel
             {

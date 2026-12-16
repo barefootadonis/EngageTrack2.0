@@ -384,7 +384,201 @@ namespace EngageTrack.Data
                 new GroupMembership { GroupId = 4012, StudentId = 1050, StudentJob = "developer" },
                 new GroupMembership { GroupId = 4012, StudentId = 1051, StudentJob = "Tester" }
             );
+
+            builder.Entity<GitHubActivity>().HasData(CreateDemoGitHubActivities());
+            builder.Entity<JiraActivity>().HasData(CreateDemoJiraActivities());
+            builder.Entity<GitHubSyncStatus>().HasData(CreateDemoGitHubSyncStatuses());
+            builder.Entity<JiraSyncStatus>().HasData(CreateDemoJiraSyncStatuses());
+            builder.Entity<InactivityFollowUp>().HasData(CreateDemoInactivityFollowUps());
         }
+
+        private static GitHubActivity[] CreateDemoGitHubActivities()
+        {
+            var projects = CreateDemoStudentProjects();
+            var demoAsOf = new DateTime(2026, 12, 16, 2, 0, 0, DateTimeKind.Utc);
+            var activities = new List<GitHubActivity>();
+
+            for (var userId = 1001; userId <= 1051; userId++)
+            {
+                projects.TryGetValue(userId, out var project);
+                var projectName = project?.ProjectName ?? "Student Portfolio Project";
+                var groupName = project?.GroupName ?? "Individual Project";
+                var role = project?.StudentJob ?? "developer";
+                var inactive = userId % 4 == 0;
+                var daysAgo = inactive ? 9 + userId % 3 : 1 + userId % 5;
+                var baseId = 50000 + (userId - 1001) * 3;
+                var titles = new[]
+                {
+                    $"Implement {projectName} core features",
+                    $"Review {groupName} pull request",
+                    $"Refine {projectName} as {role}"
+                };
+                var types = new[] { "Commit", "Pull Request", "Commit" };
+
+                for (var index = 0; index < titles.Length; index++)
+                {
+                    activities.Add(new GitHubActivity
+                    {
+                        GitHubActivityId = baseId + index,
+                        UserId = userId,
+                        ActivityType = types[index],
+                        Title = titles[index],
+                        OccurredAt = demoAsOf.AddDays(-(daysAgo + index * 2))
+                            .AddMinutes((userId * 7 + index * 13) % 59),
+                        Url = "https://github.com"
+                    });
+                }
+            }
+
+            return activities.ToArray();
+        }
+
+        private static JiraActivity[] CreateDemoJiraActivities()
+        {
+            var projects = CreateDemoStudentProjects();
+            var demoAsOf = new DateTime(2026, 12, 16, 2, 0, 0, DateTimeKind.Utc);
+            var activities = new List<JiraActivity>();
+
+            for (var userId = 1001; userId <= 1051; userId++)
+            {
+                projects.TryGetValue(userId, out var project);
+                var projectName = project?.ProjectName ?? "Student Portfolio Project";
+                var groupName = project?.GroupName ?? "Individual Project";
+                var inactive = userId % 4 == 1;
+                var daysAgo = inactive ? 9 + userId % 3 : 1 + (userId + 2) % 5;
+                var baseId = 60000 + (userId - 1001) * 3;
+                var taskNumber = 10000 + userId * 3;
+                var titles = new[]
+                {
+                    $"Build {projectName} workflow",
+                    $"Document {projectName} acceptance criteria",
+                    $"Test {groupName} deliverable"
+                };
+                var types = new[] { "Assigned", "Completed", "Assigned" };
+
+                for (var index = 0; index < titles.Length; index++)
+                {
+                    activities.Add(new JiraActivity
+                    {
+                        JiraActivityId = baseId + index,
+                        UserId = userId,
+                        TaskKey = $"ENG-{taskNumber + index}",
+                        Title = titles[index],
+                        ActivityType = types[index],
+                        OccurredAt = demoAsOf.AddDays(-(daysAgo + index * 2))
+                            .AddMinutes((userId * 11 + index * 17) % 59),
+                        Url = "https://jira.example.com"
+                    });
+                }
+            }
+
+            return activities.ToArray();
+        }
+
+        private static GitHubSyncStatus[] CreateDemoGitHubSyncStatuses()
+        {
+            var demoAsOf = new DateTime(2026, 12, 16, 2, 0, 0, DateTimeKind.Utc);
+
+            return Enumerable.Range(1001, 51)
+                .Select(userId => new GitHubSyncStatus
+                {
+                    GitHubSyncStatusId = 70000 + userId - 1001,
+                    UserId = userId,
+                    IsConnected = true,
+                    LastSyncSuccessful = true,
+                    LastSuccessfulSync = demoAsOf.AddHours(-2)
+                        .AddMinutes(userId % 59),
+                    ErrorMessage = string.Empty
+                })
+                .ToArray();
+        }
+
+        private static JiraSyncStatus[] CreateDemoJiraSyncStatuses()
+        {
+            var demoAsOf = new DateTime(2026, 12, 16, 2, 0, 0, DateTimeKind.Utc);
+
+            return Enumerable.Range(1001, 51)
+                .Select(userId => new JiraSyncStatus
+                {
+                    JiraSyncStatusId = 80000 + userId - 1001,
+                    UserId = userId,
+                    IsConnected = true,
+                    LastSyncSuccessful = true,
+                    LastSuccessfulSync = demoAsOf.AddHours(-2)
+                        .AddMinutes((userId + 23) % 59),
+                    ErrorMessage = string.Empty
+                })
+                .ToArray();
+        }
+
+        private static InactivityFollowUp[] CreateDemoInactivityFollowUps()
+        {
+            var projects = CreateDemoStudentProjects();
+            var demoAsOf = new DateTime(2026, 12, 16, 2, 0, 0, DateTimeKind.Utc);
+
+            return Enumerable.Range(1001, 51)
+                .Where(userId => projects.ContainsKey(userId) &&
+                    (userId % 4 == 0 || userId % 4 == 1))
+                .Select(userId => new InactivityFollowUp
+                {
+                    InactivityFollowUpId = 90000 + userId - 1001,
+                    StudentId = userId,
+                    SupervisorId = projects[userId].SupervisorId,
+                    Note = "Demo follow-up: check in with the student about recent activity.",
+                    CreatedAt = demoAsOf.AddDays(-1).AddMinutes(userId % 59),
+                    IsDismissed = false
+                })
+                .ToArray();
+        }
+
+        private static Dictionary<int, DemoStudentProject> CreateDemoStudentProjects()
+        {
+            var projects = new Dictionary<int, DemoStudentProject>();
+            var groups = new[]
+            {
+                new DemoGroup(4001, 1001, 3, 2001, "Green Energy Team", "Campus Solar Tracker"),
+                new DemoGroup(4002, 1004, 3, 2002, "Access for All", "Accessible Campus Map"),
+                new DemoGroup(4003, 1012, 4, 2001, "Smart Schedule", "University Timetable Optimiser"),
+                new DemoGroup(4004, 1016, 4, 2002, "Wellbeing Dashboard", "Student Wellbeing Insights"),
+                new DemoGroup(4005, 1020, 4, 2001, "Library Pulse", "Library Capacity Monitor"),
+                new DemoGroup(4006, 1024, 4, 2002, "Travel Smart", "Green Commute Planner"),
+                new DemoGroup(4007, 1028, 4, 2001, "Code Mentors", "Peer Programming Network"),
+                new DemoGroup(4008, 1032, 4, 2002, "Event Horizon", "Campus Events Platform"),
+                new DemoGroup(4009, 1036, 4, 2001, "Resource Reuse", "Student Materials Exchange"),
+                new DemoGroup(4010, 1040, 4, 2002, "Security Sentinel", "Campus Cyber Awareness"),
+                new DemoGroup(4011, 1044, 4, 2001, "Food Forward", "Campus Food Redistribution"),
+                new DemoGroup(4012, 1048, 4, 2002, "Data Bridge", "Open Research Discovery")
+            };
+            var roles = new[] { "Product Owner", "Scrum master", "developer", "Designer" };
+
+            foreach (var group in groups)
+            {
+                for (var index = 0; index < group.StudentCount; index++)
+                {
+                    projects[group.FirstStudentId + index] = new DemoStudentProject(
+                        group.GroupName,
+                        group.ProjectName,
+                        roles[index],
+                        group.SupervisorId);
+                }
+            }
+
+            return projects;
+        }
+
+        private sealed record DemoGroup(
+            int GroupId,
+            int FirstStudentId,
+            int StudentCount,
+            int SupervisorId,
+            string GroupName,
+            string ProjectName);
+
+        private sealed record DemoStudentProject(
+            string GroupName,
+            string ProjectName,
+            string StudentJob,
+            int SupervisorId);
 
 
         // ==========================

@@ -1,30 +1,42 @@
 ﻿using EngageTrack.Data;
+using EngageTrack.Services;
 using EngageTrack.Slices.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EngageTrack.Slices.Controllers
 {
+    [Authorize(Roles = "Student")]
     public class GitHubActivityController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private const int DemoUserId = 1001;
+        private readonly CurrentStudent _currentStudent;
 
-        public GitHubActivityController(ApplicationDbContext context)
+        public GitHubActivityController(
+            ApplicationDbContext context,
+            CurrentStudent currentStudent)
         {
             _context = context;
+            _currentStudent = currentStudent;
         }
 
         public async Task<IActionResult> Index()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var activities = await _context.GitHubActivities
-                .Where(a => a.UserId == DemoUserId)
+                .Where(a => a.UserId == studentId.Value)
                 .Include(a => a.Author)
                 .OrderByDescending(a => a.OccurredAt)
                 .ToListAsync();
 
             var syncStatus = await _context.GitHubSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             var viewModel = new GitHubActivityViewModel
             {
@@ -43,14 +55,20 @@ namespace EngageTrack.Slices.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Connect()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.GitHubSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status == null)
             {
                 status = new GitHubSyncStatus
                 {
-                    UserId = DemoUserId
+                    UserId = studentId.Value
                 };
 
                 _context.GitHubSyncStatuses.Add(status);
@@ -68,8 +86,14 @@ namespace EngageTrack.Slices.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Synchronise()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.GitHubSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status == null || !status.IsConnected)
             {
@@ -96,8 +120,14 @@ namespace EngageTrack.Slices.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Disconnect()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var status = await _context.GitHubSyncStatuses
-                .FirstOrDefaultAsync(s => s.UserId == DemoUserId);
+                .FirstOrDefaultAsync(s => s.UserId == studentId.Value);
 
             if (status != null)
             {
@@ -110,8 +140,14 @@ namespace EngageTrack.Slices.Controllers
 
         public async Task<IActionResult> SyncStatus()
         {
+            var studentId = _currentStudent.GetUserId(User);
+            if (studentId == null)
+            {
+                return Unauthorized();
+            }
+
             var syncStatuses = await _context.GitHubSyncStatuses
-                .Where(s => s.UserId == DemoUserId)
+                .Where(s => s.UserId == studentId.Value)
                 .ToListAsync();
 
             return View(syncStatuses);
