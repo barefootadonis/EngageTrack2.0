@@ -317,6 +317,7 @@ public class GroupsController : Controller
             orderby user.UserName
             select new GroupPreviewMember
             {
+                StudentId = user.UserId,
                 Name = user.UserName,
                 Email = user.UserEmail,
                 Role = membership.StudentJob ?? ""

@@ -30,7 +30,7 @@
                             @foreach (var member in Model.Members)
                             {
                                 <li>
-                                    <strong>@member.Name</strong>
+                                    <a asp-controller="StudentProfile" asp-action="Index" asp-route-id="@member.StudentId">@member.Name</a>
                                     <span>@member.Role</span>
                                     <a href="mailto:@(member.Email)">@member.Email</a>
                                 </li>

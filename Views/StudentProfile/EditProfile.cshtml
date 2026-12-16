@@ -1,7 +1,8 @@
-﻿ @model EngageTrack.Models.StudentProfile;
+﻿@model EngageTrack.Models.EditStudentProfileInput
 
 @{
     ViewData["Title"] = "Edit Profile";
+    ViewData["Fullwidth"] = true;
     var user = ViewBag.User as EngageTrack.Models.User;
 }
 
@@ -16,27 +17,28 @@
                 </div>
                 <div class="card-body"> 
                         <form asp-action="EditProfile" method="post">
+                            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="firstname" value="@Model.FirstName">
+                                    <label asp-for="FirstName" class="form-label">First Name</label>
+                                    <input asp-for="FirstName" class="form-control">
                                 </div>
                             <div class="col-md-6 mb-3">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="lastname" value="@Model.LastName">
+                                <label asp-for="LastName" class="form-label">Last Name</label>
+                                <input asp-for="LastName" class="form-control">
                             </div>
                             </div>
                             <div class="mb-3">
-                                <label for="email" class="form-label">Contact Email</label>
-                                <input type="email" class="form-control" id="email" value="@Model.Email">
+                                <label asp-for="Email" class="form-label">Contact Email</label>
+                                <input asp-for="Email" type="email" class="form-control">
                             </div>
                             <div class="mb-3">
-                                <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" value="@Model.PhoneNumber">
+                                <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                                <input asp-for="PhoneNumber" type="tel" class="form-control">
                             </div>
                             <div class="mb-3">
-                                <label for="skills" class="form-label">Skills</label>
-                                <textarea class="form-control" id="skills" rows="4">@Model.Skills</textarea>
+                                <label asp-for="Skills" class="form-label">Skills</label>
+                                <textarea asp-for="Skills" class="form-control" rows="4"></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary">Save Changes</button>
                             <a asp-action="Index" class="btn btn-secondary">Cancel</a>

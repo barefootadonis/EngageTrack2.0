@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 
 public class GroupChangeRequestsController : Controller
 {
-    private const string Pending = "Pending";
+    private const string Pending = GroupChangeRequest.PendingStatus;
     private const string Accepted = "Accepted";
     private const string Rejected = "Rejected";
     private const string Withdrawn = "Withdrawn";
@@ -195,7 +195,7 @@ public class GroupChangeRequestsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Review()
+    public async Task<IActionResult> Review(int? groupId = null)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -210,6 +210,10 @@ public class GroupChangeRequestsController : Controller
 
         var pendingRequests = RequestsForStaff(staffId)
             .Where(request => request.Status == Pending);
+        if (groupId.HasValue)
+        {
+            pendingRequests = pendingRequests.Where(request => request.GroupId == groupId.Value);
+        }
 
         var requests = await LoadRows(pendingRequests);
 
