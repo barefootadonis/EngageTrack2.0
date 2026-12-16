@@ -88,6 +88,17 @@
     outline: 2px solid var(--text-purple);
     outline-offset: 2px;
 }
+
+.group-card > h1,
+.group-card > h1 + i {
+    margin-inline: clamp(1rem, 4vw, 1.5rem);
+}
+
+    .group-card > h1 + i {
+        display: block;
+        margin-bottom: 1rem;
+        overflow-wrap: anywhere;
+    }
 .group-details{
     margin-top: 20px;
 }

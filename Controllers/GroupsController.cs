@@ -231,6 +231,8 @@ public class GroupsController : Controller
             .AsNoTracking()
             .SingleOrDefaultAsync(item => item.GroupId == id);
 
+        ViewData["GroupIsActive"] = group?.GroupIsActive == true;
+
         return group is null
             ? NotFound()
             : View("GroupView", await LoadGroupModel(group));
@@ -521,7 +523,7 @@ public class GroupsController : Controller
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
-                // The staff dashboard can receive this redirect once its route is available.
+                
                 return Content("Group changes saved. The group is now assigned to another supervisor.");
             }
 
@@ -535,5 +537,30 @@ public class GroupsController : Controller
         }
 
         return await ShowEditor(input, studentEditing);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Deactivate(int id)
+    {
+        if (_currentStudent.GetStaffUserId(User) is not int staffId)
+        {
+            return Unauthorized();
+        }
+
+        var accessibleGroup = StaffAccessibleGroups(staffId)
+            .Where(group => group.GroupId == id);
+
+        var updated = await accessibleGroup
+            .Where(group => group.GroupIsActive)
+            .ExecuteUpdateAsync(update => update
+                .SetProperty(group => group.GroupIsActive, false));
+
+        if (updated == 0 && !await accessibleGroup.AnyAsync())
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
     }
 }

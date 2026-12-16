@@ -92,7 +92,18 @@
                             Notifications
                         </a>
 
-                        <button type="button" disabled>Deactivate Group</button>
+                        @if (ViewData["GroupIsActive"] is true)
+                        {
+                            <form asp-controller="Groups" asp-action="Deactivate"
+                                  asp-route-id="@Model.Id" method="post"
+                                  onsubmit="return confirm('Deactivate this group? Its students will be able to join another group.');">
+                                <button type="submit" class="btn btn-outline-danger">Deactivate Group</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <p>This group is inactive.</p>
+                        }
 
                         <a asp-controller="Groups" asp-action="Edit"
                            asp-route-id="@Model.Id">Edit Group Details</a>
