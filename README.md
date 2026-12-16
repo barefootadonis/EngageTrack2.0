@@ -20,7 +20,7 @@ Technologies Used:
 * MySQL
 * HTML, CSS and JavaScript
 
-Purpose
+Purpose:
 The aim of EngageTrack2.0 is to provide the lecturers, supervisors and students with greater 
 visibility of engagement across projects and modules. Also helping to identify participation 
 issues early and support the student's success.
