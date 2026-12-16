@@ -527,10 +527,6 @@ public class GroupsController : Controller
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
-<<<<<<< HEAD
-                
-=======
->>>>>>> 34aeb20a213f4bdb6728914417eac79c38bf45fe
                 return Content("Group changes saved. The group is now assigned to another supervisor.");
             }
 
