@@ -63,6 +63,11 @@ var defaultController = app.Environment.IsDevelopment()
     ? "MockLogin"
     : "Home";
 
+if (app.Environment.IsProduction())
+{
+    app.MapGet("/", () => Results.Redirect("/MockLogin/Index"));
+}
+
 app.MapControllerRoute(
     name: "default",
     pattern: $"{{controller={defaultController}}}/{{action=Index}}/{{id?}}")
