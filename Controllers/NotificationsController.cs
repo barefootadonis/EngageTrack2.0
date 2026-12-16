@@ -27,14 +27,8 @@ namespace EngageTrack.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            if (User.Identity?.IsAuthenticated != true)
-            {
-                return Unauthorized();
-            }
-
-            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (!int.TryParse(userIdValue, out int userId) || userId <= 0)
+            if (User.Identity?.IsAuthenticated != true ||
+                !TryGetCurrentUserId(out int userId))
             {
                 return Unauthorized();
             }
@@ -184,9 +178,7 @@ namespace EngageTrack.Controllers
             [Microsoft.AspNetCore.Authorization.Authorize(Roles = "Student,Supervisor")]
             public async Task<IActionResult> MarkAsRead(int id)
 {
-    var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-    if (!int.TryParse(userIdClaim, out int userId))
+    if (!TryGetCurrentUserId(out int userId))
     {
         return Unauthorized();
     }
@@ -214,12 +206,17 @@ namespace EngageTrack.Controllers
                 return null;
             }
 
-            var value = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            return int.TryParse(value, out int supervisorId) &&
-                   supervisorId > 0
+            return TryGetCurrentUserId(out int supervisorId)
                 ? supervisorId
                 : null;
+        }
+
+        private bool TryGetCurrentUserId(out int userId)
+        {
+            var value = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                ?? User.FindFirstValue("EngageTrackUserId");
+
+            return int.TryParse(value, out userId) && userId > 0;
         }
     }
 
