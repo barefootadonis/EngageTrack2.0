@@ -30,6 +30,16 @@ jobs:
       - name: Build the solution
         run: dotnet build EngageTrack.slnx --configuration Release --no-restore
 
+      - name: Build the solution
+        run: dotnet build EngageTrack.slnx --configuration Release --no-restore
+
+      - name: Install Playwright Chromium
+        run: pwsh ./EngageTrack2.0.Tests/bin/Release/net10.0/playwright.ps1 install chromium
+
+      - name: Run C# tests
+        run: dotnet test EngageTrack.slnx --configuration Release --no-build
+
+
       - name: Run C# tests
         run: dotnet test EngageTrack.slnx --configuration Release --no-build
 
