@@ -30,7 +30,7 @@
                             @foreach (var member in Model.Members)
                             {
                                 <li>
-                                    <strong>@member.Name</strong>
+                                    <a asp-controller="StudentProfile" asp-action="Index" asp-route-id="@member.StudentId">@member.Name</a>
                                     <span>@member.Role</span>
                                     <a href="mailto:@(member.Email)">@member.Email</a>
                                 </li>
@@ -86,6 +86,7 @@
                             Group Engagement Activity
                         </a>
 
+<<<<<<< HEAD
                         <a asp-controller="Notifications"
                            asp-action="Index"
                            class="btn btn-outline-secondary">
@@ -104,6 +105,9 @@
                         {
                             <p>This group is inactive.</p>
                         }
+=======
+                        <button type="button" disabled>Deactivate Group</button>
+>>>>>>> 34aeb20a213f4bdb6728914417eac79c38bf45fe
 
                         <a asp-controller="Groups" asp-action="Edit"
                            asp-route-id="@Model.Id">Edit Group Details</a>

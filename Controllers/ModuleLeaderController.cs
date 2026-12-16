@@ -2,9 +2,12 @@ using EngageTrack.Data;
 using EngageTrack.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace EngageTrack.Controllers
 {
+    [Authorize(Roles = "ModuleLeader")]
     public class ModuleLeaderController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -14,14 +17,30 @@ namespace EngageTrack.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchTerm = null, bool noActivity = false, bool crf = false)
         {
-            var groups = await _context.Groups
-                .Include(g => g.Supervisor)
-                //.Include(g => g.Members)
-                .ToListAsync();
+            var groups = _context.Groups.AsNoTracking();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+                groups = groups.Where(group =>
+                    group.GroupName.Contains(searchTerm) ||
+                    group.ProjectName.Contains(searchTerm) ||
+                    (group.ProjectSummary != null && group.ProjectSummary.Contains(searchTerm)));
+            }
 
-            return View(groups);
+            if (noActivity)
+            {
+                groups = groups.Where(group => !group.GroupIsActive);
+            }
+
+            var rows = GroupDashboardRow.CreateQuery(groups, _context.GroupChangeRequests, crf);
+
+            ViewData["SearchTerm"] = searchTerm;
+            ViewData["NoActivity"] = noActivity;
+            ViewData["Crf"] = crf;
+
+            return View(await rows.ToListAsync());
         }
 
         public async Task<IActionResult> GroupOverview(int id)

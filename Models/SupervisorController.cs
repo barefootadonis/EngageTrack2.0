@@ -41,17 +41,13 @@ namespace EngageTrack.Models
                 groupsQuery = groupsQuery.Where(group => !group.GroupIsActive);
             }
 
-            if (crf)
-            {
-                groupsQuery = groupsQuery.Where(group => group.GroupChangeRequest);
-            }
+            var rows = GroupDashboardRow.CreateQuery(groupsQuery, _context.GroupChangeRequests, crf);
 
             ViewData["SearchTerm"] = searchTerm;
             ViewData["NoActivity"] = noActivity;
             ViewData["Crf"] = crf;
 
-            var groups = await groupsQuery.ToListAsync();
-            return View(groups);
+            return View(await rows.ToListAsync());
         }
 
         public async Task<IActionResult> Details(int id)

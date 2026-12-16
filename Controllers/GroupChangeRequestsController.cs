@@ -4,10 +4,13 @@ using EngageTrack.Models;
 using EngageTrack.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+
+[Authorize]
 
 public class GroupChangeRequestsController : Controller
 {
-    private const string Pending = "Pending";
+    private const string Pending = GroupChangeRequest.PendingStatus;
     private const string Accepted = "Accepted";
     private const string Rejected = "Rejected";
     private const string Withdrawn = "Withdrawn";
@@ -85,7 +88,7 @@ public class GroupChangeRequestsController : Controller
 
         if (activeGroups.Count > 1)
         {
-            return Conflict("Your account has more than one active group.");
+            return Conflict("Your account is in more than one active group.");
         }
 
         var history = await LoadRows(_context.GroupChangeRequests
@@ -126,7 +129,7 @@ public class GroupChangeRequestsController : Controller
 
         if (string.IsNullOrWhiteSpace(reason) || reason.Length > 1000)
         {
-            ModelState.AddModelError("", "Enter a reason of 1 to 1,000 characters.");
+            ModelState.AddModelError("", "Enter a reason using 1 to 1,000 characters.");
             ViewData["Reason"] = reason;
             return await ShowStudentPage(studentId);
         }
@@ -141,7 +144,7 @@ public class GroupChangeRequestsController : Controller
 
         if (groupIds.Count != 1)
         {
-            return Conflict("You need exactly one active group to submit a request.");
+            return Conflict("You need one active group to submit a request.");
         }
 
         var hasPending = await _context.GroupChangeRequests.AnyAsync(request =>
@@ -192,7 +195,7 @@ public class GroupChangeRequestsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Review()
+    public async Task<IActionResult> Review(int? groupId = null)
     {
         if (_currentStudent.GetStaffUserId(User) is not int staffId)
         {
@@ -207,6 +210,10 @@ public class GroupChangeRequestsController : Controller
 
         var pendingRequests = RequestsForStaff(staffId)
             .Where(request => request.Status == Pending);
+        if (groupId.HasValue)
+        {
+            pendingRequests = pendingRequests.Where(request => request.GroupId == groupId.Value);
+        }
 
         var requests = await LoadRows(pendingRequests);
 
@@ -258,7 +265,7 @@ public class GroupChangeRequestsController : Controller
         notes = notes?.Trim();
         if (notes?.Length > 1000)
         {
-            return Fail("Notes must be 1,000 characters or fewer.");
+            return Fail("Notes must be 1,000 characters or less.");
         }
 
         await using var transaction = await _context.Database

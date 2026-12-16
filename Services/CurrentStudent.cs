@@ -17,14 +17,15 @@ public sealed class CurrentStudent
     {
         if (user.Identity?.IsAuthenticated == true)
         {
-            var value = user.FindFirst("EngageTrackUserId")?.Value;
+            var value = user.FindFirst("EngageTrackUserId")?.Value
+                ?? user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             return int.TryParse(value, out var userId) && userId > 0
                 ? userId
                 : null;
         }
 
-        return _environment.IsDevelopment() ? 1004 : null;
+        return null;
     }
 
     public int? GetStaffUserId(ClaimsPrincipal user)
@@ -34,6 +35,6 @@ public sealed class CurrentStudent
             return GetUserId(user);
         }
 
-        return _environment.IsDevelopment() ? 2002 : null;
+        return null;
     }
 }
