@@ -600,6 +600,215 @@ namespace EngageTrack.Migrations
                     b.HasKey("InactivityFollowUpId");
 
                     b.ToTable("InactivityFollowUps");
+
+                    b.HasData(
+                        new
+                        {
+                            InactivityFollowUpId = 90000,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 57, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1001,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90003,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 1, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1004,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90004,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 2, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1005,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90011,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 9, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1012,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90012,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 10, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1013,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90015,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 13, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1016,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90016,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 14, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1017,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90019,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 17, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1020,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90020,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 18, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1021,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90023,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 21, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1024,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90024,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 22, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1025,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90027,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 25, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1028,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90028,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 26, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1029,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90031,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 29, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1032,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90032,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 30, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1033,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90035,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 33, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1036,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90036,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 34, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1037,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90039,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 37, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1040,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90040,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 38, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1041,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90043,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 41, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1044,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90044,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 42, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1045,
+                            SupervisorId = 2001
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90047,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 45, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1048,
+                            SupervisorId = 2002
+                        },
+                        new
+                        {
+                            InactivityFollowUpId = 90048,
+                            CreatedAt = new DateTime(2026, 12, 15, 2, 46, 0, 0, DateTimeKind.Utc),
+                            IsDismissed = false,
+                            Note = "Demo follow-up: check in with the student about recent activity.",
+                            StudentId = 1049,
+                            SupervisorId = 2002
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Notification", b =>
@@ -1199,6 +1408,1385 @@ namespace EngageTrack.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("GitHubActivities");
+
+                    b.HasData(
+                        new
+                        {
+                            GitHubActivityId = 50000,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 45, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Solar Tracker core features",
+                            Url = "https://github.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50001,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 58, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Green Energy Team pull request",
+                            Url = "https://github.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50002,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 12, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Solar Tracker as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50003,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 52, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Solar Tracker core features",
+                            Url = "https://github.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50004,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 6, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Green Energy Team pull request",
+                            Url = "https://github.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50005,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 19, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Solar Tracker as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50006,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Solar Tracker core features",
+                            Url = "https://github.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50007,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 13, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Green Energy Team pull request",
+                            Url = "https://github.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50008,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 26, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Solar Tracker as developer",
+                            Url = "https://github.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50009,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 7, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Accessible Campus Map core features",
+                            Url = "https://github.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50010,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 20, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Access for All pull request",
+                            Url = "https://github.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50011,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 33, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Accessible Campus Map as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50012,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 14, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Accessible Campus Map core features",
+                            Url = "https://github.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50013,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 27, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Access for All pull request",
+                            Url = "https://github.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50014,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 40, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Accessible Campus Map as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50015,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 21, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Accessible Campus Map core features",
+                            Url = "https://github.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50016,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 34, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Access for All pull request",
+                            Url = "https://github.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50017,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 47, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Accessible Campus Map as developer",
+                            Url = "https://github.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50018,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 28, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Portfolio Project core features",
+                            Url = "https://github.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50019,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 41, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Individual Project pull request",
+                            Url = "https://github.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50020,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 54, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Portfolio Project as developer",
+                            Url = "https://github.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50021,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 35, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Portfolio Project core features",
+                            Url = "https://github.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50022,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 48, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Individual Project pull request",
+                            Url = "https://github.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50023,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 2, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Portfolio Project as developer",
+                            Url = "https://github.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50024,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 42, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Portfolio Project core features",
+                            Url = "https://github.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50025,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 55, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Individual Project pull request",
+                            Url = "https://github.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50026,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 9, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Portfolio Project as developer",
+                            Url = "https://github.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50027,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 49, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Portfolio Project core features",
+                            Url = "https://github.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50028,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 3, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Individual Project pull request",
+                            Url = "https://github.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50029,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 16, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Portfolio Project as developer",
+                            Url = "https://github.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50030,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 56, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Portfolio Project core features",
+                            Url = "https://github.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50031,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 10, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Individual Project pull request",
+                            Url = "https://github.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50032,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 23, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Portfolio Project as developer",
+                            Url = "https://github.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50033,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 4, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement University Timetable Optimiser core features",
+                            Url = "https://github.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50034,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 17, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Smart Schedule pull request",
+                            Url = "https://github.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50035,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 30, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine University Timetable Optimiser as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50036,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 11, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement University Timetable Optimiser core features",
+                            Url = "https://github.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50037,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 24, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Smart Schedule pull request",
+                            Url = "https://github.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50038,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 37, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine University Timetable Optimiser as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50039,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 18, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement University Timetable Optimiser core features",
+                            Url = "https://github.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50040,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 31, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Smart Schedule pull request",
+                            Url = "https://github.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50041,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 44, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine University Timetable Optimiser as developer",
+                            Url = "https://github.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50042,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 25, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement University Timetable Optimiser core features",
+                            Url = "https://github.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50043,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 38, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Smart Schedule pull request",
+                            Url = "https://github.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50044,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 51, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine University Timetable Optimiser as Designer",
+                            Url = "https://github.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50045,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 32, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Wellbeing Insights core features",
+                            Url = "https://github.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50046,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 45, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Wellbeing Dashboard pull request",
+                            Url = "https://github.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50047,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 58, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Wellbeing Insights as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50048,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 39, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Wellbeing Insights core features",
+                            Url = "https://github.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50049,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 52, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Wellbeing Dashboard pull request",
+                            Url = "https://github.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50050,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 6, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Wellbeing Insights as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50051,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 46, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Wellbeing Insights core features",
+                            Url = "https://github.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50052,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Wellbeing Dashboard pull request",
+                            Url = "https://github.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50053,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 13, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Wellbeing Insights as developer",
+                            Url = "https://github.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50054,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 53, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Wellbeing Insights core features",
+                            Url = "https://github.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50055,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 7, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Wellbeing Dashboard pull request",
+                            Url = "https://github.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50056,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 20, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Wellbeing Insights as Designer",
+                            Url = "https://github.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50057,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 1, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Library Capacity Monitor core features",
+                            Url = "https://github.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50058,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 14, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Library Pulse pull request",
+                            Url = "https://github.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50059,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 27, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Library Capacity Monitor as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50060,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 8, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Library Capacity Monitor core features",
+                            Url = "https://github.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50061,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 21, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Library Pulse pull request",
+                            Url = "https://github.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50062,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 34, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Library Capacity Monitor as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50063,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 15, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Library Capacity Monitor core features",
+                            Url = "https://github.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50064,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 28, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Library Pulse pull request",
+                            Url = "https://github.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50065,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 41, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Library Capacity Monitor as developer",
+                            Url = "https://github.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50066,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 22, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Library Capacity Monitor core features",
+                            Url = "https://github.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50067,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 35, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Library Pulse pull request",
+                            Url = "https://github.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50068,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 48, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Library Capacity Monitor as Designer",
+                            Url = "https://github.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50069,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 29, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Green Commute Planner core features",
+                            Url = "https://github.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50070,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 42, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Travel Smart pull request",
+                            Url = "https://github.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50071,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 55, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Green Commute Planner as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50072,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 36, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Green Commute Planner core features",
+                            Url = "https://github.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50073,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 49, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Travel Smart pull request",
+                            Url = "https://github.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50074,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 3, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Green Commute Planner as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50075,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 43, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Green Commute Planner core features",
+                            Url = "https://github.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50076,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 56, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Travel Smart pull request",
+                            Url = "https://github.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50077,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 10, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Green Commute Planner as developer",
+                            Url = "https://github.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50078,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 50, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Green Commute Planner core features",
+                            Url = "https://github.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50079,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 4, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Travel Smart pull request",
+                            Url = "https://github.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50080,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 17, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Green Commute Planner as Designer",
+                            Url = "https://github.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50081,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 57, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Peer Programming Network core features",
+                            Url = "https://github.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50082,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 11, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Code Mentors pull request",
+                            Url = "https://github.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50083,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 24, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Peer Programming Network as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50084,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 5, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Peer Programming Network core features",
+                            Url = "https://github.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50085,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 18, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Code Mentors pull request",
+                            Url = "https://github.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50086,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 31, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Peer Programming Network as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50087,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 12, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Peer Programming Network core features",
+                            Url = "https://github.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50088,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 25, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Code Mentors pull request",
+                            Url = "https://github.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50089,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 38, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Peer Programming Network as developer",
+                            Url = "https://github.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50090,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 19, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Peer Programming Network core features",
+                            Url = "https://github.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50091,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 32, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Code Mentors pull request",
+                            Url = "https://github.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50092,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 45, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Peer Programming Network as Designer",
+                            Url = "https://github.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50093,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 26, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Events Platform core features",
+                            Url = "https://github.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50094,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 39, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Event Horizon pull request",
+                            Url = "https://github.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50095,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 52, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Events Platform as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50096,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 33, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Events Platform core features",
+                            Url = "https://github.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50097,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 46, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Event Horizon pull request",
+                            Url = "https://github.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50098,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 0, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Events Platform as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50099,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 40, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Events Platform core features",
+                            Url = "https://github.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50100,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 53, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Event Horizon pull request",
+                            Url = "https://github.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50101,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 7, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Events Platform as developer",
+                            Url = "https://github.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50102,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 47, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Events Platform core features",
+                            Url = "https://github.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50103,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 1, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Event Horizon pull request",
+                            Url = "https://github.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50104,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 14, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Events Platform as Designer",
+                            Url = "https://github.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50105,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 54, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Materials Exchange core features",
+                            Url = "https://github.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50106,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 8, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Resource Reuse pull request",
+                            Url = "https://github.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50107,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 21, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Materials Exchange as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50108,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 2, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Materials Exchange core features",
+                            Url = "https://github.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50109,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 15, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Resource Reuse pull request",
+                            Url = "https://github.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50110,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 28, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Materials Exchange as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50111,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 9, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Materials Exchange core features",
+                            Url = "https://github.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50112,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 22, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Resource Reuse pull request",
+                            Url = "https://github.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50113,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 35, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Materials Exchange as developer",
+                            Url = "https://github.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50114,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 16, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Student Materials Exchange core features",
+                            Url = "https://github.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50115,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 29, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Resource Reuse pull request",
+                            Url = "https://github.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50116,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 42, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Student Materials Exchange as Designer",
+                            Url = "https://github.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50117,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 23, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Cyber Awareness core features",
+                            Url = "https://github.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50118,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 36, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Security Sentinel pull request",
+                            Url = "https://github.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50119,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 49, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Cyber Awareness as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50120,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 30, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Cyber Awareness core features",
+                            Url = "https://github.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50121,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 43, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Security Sentinel pull request",
+                            Url = "https://github.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50122,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 56, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Cyber Awareness as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50123,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 37, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Cyber Awareness core features",
+                            Url = "https://github.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50124,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 50, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Security Sentinel pull request",
+                            Url = "https://github.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50125,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 4, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Cyber Awareness as developer",
+                            Url = "https://github.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50126,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 44, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Cyber Awareness core features",
+                            Url = "https://github.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50127,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 57, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Security Sentinel pull request",
+                            Url = "https://github.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50128,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 11, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Cyber Awareness as Designer",
+                            Url = "https://github.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50129,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 51, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Food Redistribution core features",
+                            Url = "https://github.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50130,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 5, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Food Forward pull request",
+                            Url = "https://github.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50131,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 18, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Food Redistribution as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50132,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 58, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Food Redistribution core features",
+                            Url = "https://github.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50133,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 12, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Food Forward pull request",
+                            Url = "https://github.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50134,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 25, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Food Redistribution as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50135,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 6, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Food Redistribution core features",
+                            Url = "https://github.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50136,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 19, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Food Forward pull request",
+                            Url = "https://github.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50137,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 32, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Food Redistribution as developer",
+                            Url = "https://github.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50138,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 13, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Campus Food Redistribution core features",
+                            Url = "https://github.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50139,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 26, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Food Forward pull request",
+                            Url = "https://github.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50140,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 39, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Campus Food Redistribution as Designer",
+                            Url = "https://github.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50141,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 20, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Open Research Discovery core features",
+                            Url = "https://github.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50142,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 33, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Data Bridge pull request",
+                            Url = "https://github.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50143,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 46, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Open Research Discovery as Product Owner",
+                            Url = "https://github.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50144,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 27, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Open Research Discovery core features",
+                            Url = "https://github.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50145,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 40, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Data Bridge pull request",
+                            Url = "https://github.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50146,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 53, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Open Research Discovery as Scrum master",
+                            Url = "https://github.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50147,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 34, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Open Research Discovery core features",
+                            Url = "https://github.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50148,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 47, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Data Bridge pull request",
+                            Url = "https://github.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50149,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 1, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Open Research Discovery as developer",
+                            Url = "https://github.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50150,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 41, 0, 0, DateTimeKind.Utc),
+                            Title = "Implement Open Research Discovery core features",
+                            Url = "https://github.com",
+                            UserId = 1051
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50151,
+                            ActivityType = "Pull Request",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 54, 0, 0, DateTimeKind.Utc),
+                            Title = "Review Data Bridge pull request",
+                            Url = "https://github.com",
+                            UserId = 1051
+                        },
+                        new
+                        {
+                            GitHubActivityId = 50152,
+                            ActivityType = "Commit",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 8, 0, 0, DateTimeKind.Utc),
+                            Title = "Refine Open Research Discovery as Designer",
+                            Url = "https://github.com",
+                            UserId = 1051
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.GitHubSyncStatus", b =>
@@ -1228,6 +2816,467 @@ namespace EngageTrack.Migrations
                     b.HasKey("GitHubSyncStatusId");
 
                     b.ToTable("GitHubSyncStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            GitHubSyncStatusId = 70000,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 57, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70001,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 58, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70002,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70003,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 1, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70004,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 2, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70005,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 3, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70006,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 4, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70007,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 5, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70008,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 6, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70009,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 7, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70010,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 8, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70011,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 9, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70012,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 10, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70013,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 11, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70014,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 12, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70015,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 13, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70016,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 14, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70017,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 15, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70018,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 16, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70019,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 17, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70020,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 18, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70021,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 19, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70022,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 20, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70023,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 21, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70024,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 22, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70025,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 23, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70026,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 24, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70027,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 25, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70028,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 26, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70029,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 27, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70030,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 28, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70031,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 29, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70032,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 30, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70033,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 31, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70034,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 32, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70035,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 33, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70036,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 34, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70037,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 35, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70038,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 36, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70039,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 37, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70040,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 38, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70041,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 39, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70042,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 40, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70043,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 41, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70044,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 42, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70045,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 43, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70046,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 44, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70047,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 45, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70048,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 46, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70049,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 47, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            GitHubSyncStatusId = 70050,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 48, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1051
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.JiraActivity", b =>
@@ -1265,6 +3314,1538 @@ namespace EngageTrack.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("JiraActivities");
+
+                    b.HasData(
+                        new
+                        {
+                            JiraActivityId = 60000,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 37, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13003",
+                            Title = "Build Campus Solar Tracker workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            JiraActivityId = 60001,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 54, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13004",
+                            Title = "Document Campus Solar Tracker acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            JiraActivityId = 60002,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 12, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13005",
+                            Title = "Test Green Energy Team deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            JiraActivityId = 60003,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 48, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13006",
+                            Title = "Build Campus Solar Tracker workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            JiraActivityId = 60004,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 6, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13007",
+                            Title = "Document Campus Solar Tracker acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            JiraActivityId = 60005,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 23, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13008",
+                            Title = "Test Green Energy Team deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            JiraActivityId = 60006,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 0, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13009",
+                            Title = "Build Campus Solar Tracker workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            JiraActivityId = 60007,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 17, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13010",
+                            Title = "Document Campus Solar Tracker acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            JiraActivityId = 60008,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 34, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13011",
+                            Title = "Test Green Energy Team deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            JiraActivityId = 60009,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 11, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13012",
+                            Title = "Build Accessible Campus Map workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            JiraActivityId = 60010,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 28, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13013",
+                            Title = "Document Accessible Campus Map acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            JiraActivityId = 60011,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 45, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13014",
+                            Title = "Test Access for All deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            JiraActivityId = 60012,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 22, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13015",
+                            Title = "Build Accessible Campus Map workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            JiraActivityId = 60013,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 39, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13016",
+                            Title = "Document Accessible Campus Map acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            JiraActivityId = 60014,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 56, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13017",
+                            Title = "Test Access for All deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            JiraActivityId = 60015,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 33, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13018",
+                            Title = "Build Accessible Campus Map workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            JiraActivityId = 60016,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 50, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13019",
+                            Title = "Document Accessible Campus Map acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            JiraActivityId = 60017,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 8, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13020",
+                            Title = "Test Access for All deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            JiraActivityId = 60018,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 44, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13021",
+                            Title = "Build Student Portfolio Project workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            JiraActivityId = 60019,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 2, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13022",
+                            Title = "Document Student Portfolio Project acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            JiraActivityId = 60020,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 19, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13023",
+                            Title = "Test Individual Project deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            JiraActivityId = 60021,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 55, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13024",
+                            Title = "Build Student Portfolio Project workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            JiraActivityId = 60022,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 13, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13025",
+                            Title = "Document Student Portfolio Project acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            JiraActivityId = 60023,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 30, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13026",
+                            Title = "Test Individual Project deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            JiraActivityId = 60024,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 7, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13027",
+                            Title = "Build Student Portfolio Project workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            JiraActivityId = 60025,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 24, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13028",
+                            Title = "Document Student Portfolio Project acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            JiraActivityId = 60026,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 41, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13029",
+                            Title = "Test Individual Project deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            JiraActivityId = 60027,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 18, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13030",
+                            Title = "Build Student Portfolio Project workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            JiraActivityId = 60028,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 35, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13031",
+                            Title = "Document Student Portfolio Project acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            JiraActivityId = 60029,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 52, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13032",
+                            Title = "Test Individual Project deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            JiraActivityId = 60030,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 29, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13033",
+                            Title = "Build Student Portfolio Project workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            JiraActivityId = 60031,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 46, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13034",
+                            Title = "Document Student Portfolio Project acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            JiraActivityId = 60032,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 4, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13035",
+                            Title = "Test Individual Project deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            JiraActivityId = 60033,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 40, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13036",
+                            Title = "Build University Timetable Optimiser workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            JiraActivityId = 60034,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 57, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13037",
+                            Title = "Document University Timetable Optimiser acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            JiraActivityId = 60035,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 15, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13038",
+                            Title = "Test Smart Schedule deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            JiraActivityId = 60036,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 51, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13039",
+                            Title = "Build University Timetable Optimiser workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            JiraActivityId = 60037,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 9, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13040",
+                            Title = "Document University Timetable Optimiser acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            JiraActivityId = 60038,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 26, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13041",
+                            Title = "Test Smart Schedule deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            JiraActivityId = 60039,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 3, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13042",
+                            Title = "Build University Timetable Optimiser workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            JiraActivityId = 60040,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 20, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13043",
+                            Title = "Document University Timetable Optimiser acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            JiraActivityId = 60041,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 37, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13044",
+                            Title = "Test Smart Schedule deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            JiraActivityId = 60042,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 14, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13045",
+                            Title = "Build University Timetable Optimiser workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            JiraActivityId = 60043,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 31, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13046",
+                            Title = "Document University Timetable Optimiser acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            JiraActivityId = 60044,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 48, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13047",
+                            Title = "Test Smart Schedule deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            JiraActivityId = 60045,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 25, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13048",
+                            Title = "Build Student Wellbeing Insights workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            JiraActivityId = 60046,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 42, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13049",
+                            Title = "Document Student Wellbeing Insights acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            JiraActivityId = 60047,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 0, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13050",
+                            Title = "Test Wellbeing Dashboard deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            JiraActivityId = 60048,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 36, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13051",
+                            Title = "Build Student Wellbeing Insights workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            JiraActivityId = 60049,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 53, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13052",
+                            Title = "Document Student Wellbeing Insights acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            JiraActivityId = 60050,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 11, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13053",
+                            Title = "Test Wellbeing Dashboard deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            JiraActivityId = 60051,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 47, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13054",
+                            Title = "Build Student Wellbeing Insights workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            JiraActivityId = 60052,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 5, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13055",
+                            Title = "Document Student Wellbeing Insights acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            JiraActivityId = 60053,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 22, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13056",
+                            Title = "Test Wellbeing Dashboard deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            JiraActivityId = 60054,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 58, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13057",
+                            Title = "Build Student Wellbeing Insights workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            JiraActivityId = 60055,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 16, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13058",
+                            Title = "Document Student Wellbeing Insights acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            JiraActivityId = 60056,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 33, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13059",
+                            Title = "Test Wellbeing Dashboard deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            JiraActivityId = 60057,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 10, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13060",
+                            Title = "Build Library Capacity Monitor workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            JiraActivityId = 60058,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 27, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13061",
+                            Title = "Document Library Capacity Monitor acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            JiraActivityId = 60059,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 44, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13062",
+                            Title = "Test Library Pulse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            JiraActivityId = 60060,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 21, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13063",
+                            Title = "Build Library Capacity Monitor workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            JiraActivityId = 60061,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 38, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13064",
+                            Title = "Document Library Capacity Monitor acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            JiraActivityId = 60062,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 55, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13065",
+                            Title = "Test Library Pulse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            JiraActivityId = 60063,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 32, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13066",
+                            Title = "Build Library Capacity Monitor workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            JiraActivityId = 60064,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 49, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13067",
+                            Title = "Document Library Capacity Monitor acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            JiraActivityId = 60065,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 7, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13068",
+                            Title = "Test Library Pulse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            JiraActivityId = 60066,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 43, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13069",
+                            Title = "Build Library Capacity Monitor workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            JiraActivityId = 60067,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 1, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13070",
+                            Title = "Document Library Capacity Monitor acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            JiraActivityId = 60068,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 18, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13071",
+                            Title = "Test Library Pulse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            JiraActivityId = 60069,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 54, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13072",
+                            Title = "Build Green Commute Planner workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            JiraActivityId = 60070,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 12, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13073",
+                            Title = "Document Green Commute Planner acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            JiraActivityId = 60071,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 29, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13074",
+                            Title = "Test Travel Smart deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            JiraActivityId = 60072,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 6, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13075",
+                            Title = "Build Green Commute Planner workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            JiraActivityId = 60073,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 23, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13076",
+                            Title = "Document Green Commute Planner acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            JiraActivityId = 60074,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 40, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13077",
+                            Title = "Test Travel Smart deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            JiraActivityId = 60075,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 17, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13078",
+                            Title = "Build Green Commute Planner workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            JiraActivityId = 60076,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 34, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13079",
+                            Title = "Document Green Commute Planner acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            JiraActivityId = 60077,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 51, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13080",
+                            Title = "Test Travel Smart deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            JiraActivityId = 60078,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 28, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13081",
+                            Title = "Build Green Commute Planner workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            JiraActivityId = 60079,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 45, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13082",
+                            Title = "Document Green Commute Planner acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            JiraActivityId = 60080,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 3, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13083",
+                            Title = "Test Travel Smart deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            JiraActivityId = 60081,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 39, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13084",
+                            Title = "Build Peer Programming Network workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            JiraActivityId = 60082,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 56, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13085",
+                            Title = "Document Peer Programming Network acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            JiraActivityId = 60083,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 14, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13086",
+                            Title = "Test Code Mentors deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            JiraActivityId = 60084,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 50, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13087",
+                            Title = "Build Peer Programming Network workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            JiraActivityId = 60085,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 8, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13088",
+                            Title = "Document Peer Programming Network acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            JiraActivityId = 60086,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 25, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13089",
+                            Title = "Test Code Mentors deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            JiraActivityId = 60087,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 2, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13090",
+                            Title = "Build Peer Programming Network workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            JiraActivityId = 60088,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 19, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13091",
+                            Title = "Document Peer Programming Network acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            JiraActivityId = 60089,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 36, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13092",
+                            Title = "Test Code Mentors deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            JiraActivityId = 60090,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 13, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13093",
+                            Title = "Build Peer Programming Network workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            JiraActivityId = 60091,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 30, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13094",
+                            Title = "Document Peer Programming Network acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            JiraActivityId = 60092,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 47, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13095",
+                            Title = "Test Code Mentors deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            JiraActivityId = 60093,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 24, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13096",
+                            Title = "Build Campus Events Platform workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            JiraActivityId = 60094,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 41, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13097",
+                            Title = "Document Campus Events Platform acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            JiraActivityId = 60095,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 58, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13098",
+                            Title = "Test Event Horizon deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            JiraActivityId = 60096,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 35, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13099",
+                            Title = "Build Campus Events Platform workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            JiraActivityId = 60097,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 52, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13100",
+                            Title = "Document Campus Events Platform acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            JiraActivityId = 60098,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 10, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13101",
+                            Title = "Test Event Horizon deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            JiraActivityId = 60099,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 46, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13102",
+                            Title = "Build Campus Events Platform workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            JiraActivityId = 60100,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 4, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13103",
+                            Title = "Document Campus Events Platform acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            JiraActivityId = 60101,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 21, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13104",
+                            Title = "Test Event Horizon deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            JiraActivityId = 60102,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 57, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13105",
+                            Title = "Build Campus Events Platform workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            JiraActivityId = 60103,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 15, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13106",
+                            Title = "Document Campus Events Platform acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            JiraActivityId = 60104,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 32, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13107",
+                            Title = "Test Event Horizon deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            JiraActivityId = 60105,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 9, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13108",
+                            Title = "Build Student Materials Exchange workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            JiraActivityId = 60106,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 26, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13109",
+                            Title = "Document Student Materials Exchange acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            JiraActivityId = 60107,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 43, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13110",
+                            Title = "Test Resource Reuse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            JiraActivityId = 60108,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 20, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13111",
+                            Title = "Build Student Materials Exchange workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            JiraActivityId = 60109,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 37, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13112",
+                            Title = "Document Student Materials Exchange acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            JiraActivityId = 60110,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 54, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13113",
+                            Title = "Test Resource Reuse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            JiraActivityId = 60111,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 31, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13114",
+                            Title = "Build Student Materials Exchange workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            JiraActivityId = 60112,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 48, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13115",
+                            Title = "Document Student Materials Exchange acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            JiraActivityId = 60113,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 6, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13116",
+                            Title = "Test Resource Reuse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            JiraActivityId = 60114,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 42, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13117",
+                            Title = "Build Student Materials Exchange workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            JiraActivityId = 60115,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 0, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13118",
+                            Title = "Document Student Materials Exchange acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            JiraActivityId = 60116,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 17, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13119",
+                            Title = "Test Resource Reuse deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            JiraActivityId = 60117,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 53, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13120",
+                            Title = "Build Campus Cyber Awareness workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            JiraActivityId = 60118,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 11, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13121",
+                            Title = "Document Campus Cyber Awareness acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            JiraActivityId = 60119,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 28, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13122",
+                            Title = "Test Security Sentinel deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            JiraActivityId = 60120,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 5, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13123",
+                            Title = "Build Campus Cyber Awareness workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            JiraActivityId = 60121,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 22, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13124",
+                            Title = "Document Campus Cyber Awareness acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            JiraActivityId = 60122,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 39, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13125",
+                            Title = "Test Security Sentinel deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            JiraActivityId = 60123,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 16, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13126",
+                            Title = "Build Campus Cyber Awareness workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            JiraActivityId = 60124,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 33, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13127",
+                            Title = "Document Campus Cyber Awareness acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            JiraActivityId = 60125,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 50, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13128",
+                            Title = "Test Security Sentinel deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            JiraActivityId = 60126,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 27, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13129",
+                            Title = "Build Campus Cyber Awareness workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            JiraActivityId = 60127,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 44, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13130",
+                            Title = "Document Campus Cyber Awareness acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            JiraActivityId = 60128,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 2, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13131",
+                            Title = "Test Security Sentinel deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            JiraActivityId = 60129,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 14, 2, 38, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13132",
+                            Title = "Build Campus Food Redistribution workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            JiraActivityId = 60130,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 55, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13133",
+                            Title = "Document Campus Food Redistribution acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            JiraActivityId = 60131,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 13, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13134",
+                            Title = "Test Food Forward deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            JiraActivityId = 60132,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 6, 2, 49, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13135",
+                            Title = "Build Campus Food Redistribution workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            JiraActivityId = 60133,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 4, 2, 7, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13136",
+                            Title = "Document Campus Food Redistribution acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            JiraActivityId = 60134,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 2, 2, 24, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13137",
+                            Title = "Test Food Forward deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            JiraActivityId = 60135,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 1, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13138",
+                            Title = "Build Campus Food Redistribution workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            JiraActivityId = 60136,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 18, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13139",
+                            Title = "Document Campus Food Redistribution acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            JiraActivityId = 60137,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 35, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13140",
+                            Title = "Test Food Forward deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            JiraActivityId = 60138,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 12, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13141",
+                            Title = "Build Campus Food Redistribution workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            JiraActivityId = 60139,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 29, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13142",
+                            Title = "Document Campus Food Redistribution acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            JiraActivityId = 60140,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 7, 2, 46, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13143",
+                            Title = "Test Food Forward deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            JiraActivityId = 60141,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 15, 2, 23, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13144",
+                            Title = "Build Open Research Discovery workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            JiraActivityId = 60142,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 40, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13145",
+                            Title = "Document Open Research Discovery acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            JiraActivityId = 60143,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 57, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13146",
+                            Title = "Test Data Bridge deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            JiraActivityId = 60144,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 5, 2, 34, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13147",
+                            Title = "Build Open Research Discovery workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            JiraActivityId = 60145,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 3, 2, 51, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13148",
+                            Title = "Document Open Research Discovery acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            JiraActivityId = 60146,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 1, 2, 9, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13149",
+                            Title = "Test Data Bridge deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            JiraActivityId = 60147,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 13, 2, 45, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13150",
+                            Title = "Build Open Research Discovery workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            JiraActivityId = 60148,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 11, 2, 3, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13151",
+                            Title = "Document Open Research Discovery acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            JiraActivityId = 60149,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 9, 2, 20, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13152",
+                            Title = "Test Data Bridge deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            JiraActivityId = 60150,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 12, 2, 56, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13153",
+                            Title = "Build Open Research Discovery workflow",
+                            Url = "https://jira.example.com",
+                            UserId = 1051
+                        },
+                        new
+                        {
+                            JiraActivityId = 60151,
+                            ActivityType = "Completed",
+                            OccurredAt = new DateTime(2026, 12, 10, 2, 14, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13154",
+                            Title = "Document Open Research Discovery acceptance criteria",
+                            Url = "https://jira.example.com",
+                            UserId = 1051
+                        },
+                        new
+                        {
+                            JiraActivityId = 60152,
+                            ActivityType = "Assigned",
+                            OccurredAt = new DateTime(2026, 12, 8, 2, 31, 0, 0, DateTimeKind.Utc),
+                            TaskKey = "ENG-13155",
+                            Title = "Test Data Bridge deliverable",
+                            Url = "https://jira.example.com",
+                            UserId = 1051
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Slices.Models.JiraSyncStatus", b =>
@@ -1294,6 +4875,467 @@ namespace EngageTrack.Migrations
                     b.HasKey("JiraSyncStatusId");
 
                     b.ToTable("JiraSyncStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            JiraSyncStatusId = 80000,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 21, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1001
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80001,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 22, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1002
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80002,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 23, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1003
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80003,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 24, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1004
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80004,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 25, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1005
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80005,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 26, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1006
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80006,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 27, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1007
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80007,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 28, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1008
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80008,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 29, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1009
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80009,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 30, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1010
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80010,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 31, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1011
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80011,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 32, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1012
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80012,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 33, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1013
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80013,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 34, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1014
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80014,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 35, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1015
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80015,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 36, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1016
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80016,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 37, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1017
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80017,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 38, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1018
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80018,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 39, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1019
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80019,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 40, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1020
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80020,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 41, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1021
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80021,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 42, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1022
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80022,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 43, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1023
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80023,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 44, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1024
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80024,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 45, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1025
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80025,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 46, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1026
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80026,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 47, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1027
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80027,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 48, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1028
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80028,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 49, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1029
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80029,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 50, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1030
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80030,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 51, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1031
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80031,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 52, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1032
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80032,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 53, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1033
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80033,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 54, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1034
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80034,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 55, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1035
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80035,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 56, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1036
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80036,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 57, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1037
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80037,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 58, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1038
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80038,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1039
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80039,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 1, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1040
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80040,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 2, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1041
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80041,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 3, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1042
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80042,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 4, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1043
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80043,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 5, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1044
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80044,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 6, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1045
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80045,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 7, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1046
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80046,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 8, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1047
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80047,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 9, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1048
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80048,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 10, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1049
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80049,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 11, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1050
+                        },
+                        new
+                        {
+                            JiraSyncStatusId = 80050,
+                            ErrorMessage = "",
+                            IsConnected = true,
+                            LastSuccessfulSync = new DateTime(2026, 12, 16, 0, 12, 0, 0, DateTimeKind.Utc),
+                            LastSyncSuccessful = true,
+                            UserId = 1051
+                        });
                 });
 
             modelBuilder.Entity("EngageTrack.Models.Group", b =>
