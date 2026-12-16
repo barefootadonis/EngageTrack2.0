@@ -5,6 +5,9 @@ using EngageTrack.Models;
 using EngageTrack.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+
+[Authorize]
 
 public class GroupsController : Controller
 {
@@ -390,7 +393,7 @@ public class GroupsController : Controller
                 if (matchingUsers.Count != 1 ||
                     !selectedStudents.TryAdd(matchingUsers[0].UserId, member.Role))
                 {
-                    ModelState.AddModelError("", "Select distinct students who are available.");
+                    ModelState.AddModelError("", "Select different students who are available.");
                     break;
                 }
             }
@@ -421,7 +424,7 @@ public class GroupsController : Controller
                 postedTimelineIds.Any(id => !existingTimeline.ContainsKey(id)) ||
                 (studentEditing && postedTimelineIds.Count != existingTimeline.Count))
             {
-                ModelState.AddModelError("", "The timeline has changed. Reopen the editor and try again.");
+                ModelState.AddModelError("", "The timeline has been changed. Reopen the editor and try again.");
             }
 
             var dates = new List<DateTime>();
@@ -521,7 +524,6 @@ public class GroupsController : Controller
                     return RedirectToAction(nameof(Details), new { id });
                 }
 
-                // The staff dashboard can receive this redirect once its route is available.
                 return Content("Group changes saved. The group is now assigned to another supervisor.");
             }
 

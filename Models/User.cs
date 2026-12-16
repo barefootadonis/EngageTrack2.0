@@ -27,10 +27,10 @@ namespace EngageTrack.Models
         {
             if (string.Equals(UserRole, "Student", StringComparison.OrdinalIgnoreCase) &&
                 (string.IsNullOrWhiteSpace(UserEmail) ||
-                 !Regex.IsMatch(UserEmail, @"^[A-Za-z0-9._%+-]+@mail\.shu\.ac\.uk$", RegexOptions.IgnoreCase)))
+                 !Regex.IsMatch(UserEmail, @"\A[A-Za-z0-9._%+-]+@student\.shu\.ac\.uk\z", RegexOptions.IgnoreCase)))
             {
                 yield return new ValidationResult(
-                    "Student email addresses must use the @mail.shu.ac.uk domain.",
+                    "Student email addresses must use the @student.shu.ac.uk domain.",
                     new[] { nameof(UserEmail) });
             }
         }

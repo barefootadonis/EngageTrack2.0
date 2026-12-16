@@ -82,6 +82,19 @@ public class MockLoginController(
         return RedirectToAction(nameof(EngageTrack.Controllers.ModuleLeaderController.Index), "ModuleLeader");
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        if (!environment.IsDevelopment())
+        {
+            return NotFound();
+        }
+
+        await HttpContext.SignOutAsync(Scheme);
+        return RedirectToAction(nameof(Index));
+    }
+
     private static bool IsTestRole(string role) =>
         role is "Student" or "Supervisor" or "ModuleLeader";
 }

@@ -2,9 +2,12 @@ using EngageTrack.Data;
 using EngageTrack.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace EngageTrack.Controllers
 {
+    [Authorize(Roles = "ModuleLeader")]
     public class ModuleLeaderController : Controller
     {
         private readonly ApplicationDbContext _context;

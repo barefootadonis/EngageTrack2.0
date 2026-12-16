@@ -23,6 +23,6 @@ public class CreateGroupMemberInput
 {
     public int StudentId { get; set; }
 
-    [Required(ErrorMessage = "Enter a project role for each student.")]
+    [Required(ErrorMessage = "Select a project role for each student.")]
     public string StudentJob { get; set; } = string.Empty;
 }
