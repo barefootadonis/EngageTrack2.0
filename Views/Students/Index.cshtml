@@ -1,4 +1,7 @@
 ﻿@model EngageTrack.Models.StudentDashboardViewModel
+@using Microsoft.Extensions.Hosting
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@inject Microsoft.Extensions.Configuration.IConfiguration AppConfiguration
 
 @{
     ViewData["Title"] = "Student Dashboard";
@@ -16,11 +19,14 @@
             <a asp-controller="JiraActivity" asp-action="Index">Jira Activity</a>
             <a asp-controller="GitHubActivity" asp-action="Index">GitHub Activity</a>
             <a asp-controller="Notifications" asp-action="Index">Notifications</a>
-            <environment include="Development">
-            <form asp-controller="MockLogin" asp-action="Logout" method="post" class="m-0">
-                <button type="submit" class="btn btn-outline-secondary">Sign out</button>
-            </form>
-            </environment>
+            @if (HostEnvironment.IsDevelopment() ||
+                 !string.IsNullOrWhiteSpace(AppConfiguration["DemoLogin:AccessCode"]))
+                        {
+                            <form asp-controller="MockLogin" asp-action="Logout"
+                                  asp-antiforgery="true" method="post">
+                                <button type="submit" class="btn btn-outline-secondary">Sign out</button>
+                            </form>
+                        }
             <a asp-controller="StudentProfile" asp-action="Index">Profile</a>
         </nav>
         @if (TempData["GroupCreated"] is string message)
