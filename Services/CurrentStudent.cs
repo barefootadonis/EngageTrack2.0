@@ -25,7 +25,7 @@ public sealed class CurrentStudent
                 : null;
         }
 
-        return _environment.IsDevelopment() ? 1004 : null;
+        return null;
     }
 
     public int? GetStaffUserId(ClaimsPrincipal user)
@@ -35,6 +35,6 @@ public sealed class CurrentStudent
             return GetUserId(user);
         }
 
-        return _environment.IsDevelopment() ? 2002 : null;
+        return null;
     }
 }

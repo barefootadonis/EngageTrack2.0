@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using EngageTrack.Services;
+using Microsoft.AspNetCore.Authorization;
+
+[Authorize(Roles = "Student")]
 
 public class StudentsController : Controller
 {
@@ -35,7 +38,7 @@ public class StudentsController : Controller
 
         if (student is null)
         {
-            return NotFound("The seeded student with UserId 1004 was not found.");
+            return NotFound("Student account not found.");
         }
 
         var activeGroups = await _context.Groups
